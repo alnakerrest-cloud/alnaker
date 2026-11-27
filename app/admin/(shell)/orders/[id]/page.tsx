@@ -162,7 +162,7 @@ export default async function AdminOrderDetailPage({ params }: OrderDetailPagePr
                 <tr>
                   <td style={{ padding: "6px 0", color: "#6b7280" }}>نوع الطلب:</td>
                   <td style={{ padding: "6px 0", fontWeight: 600 }}>
-                    {order.type === "DELIVERY" ? "توصيل للمنزل 🚚" : "استلام من الفرع 🏢"}
+                    {order.type === "DELIVERY" ? "توصيل للمنزل 🚚" : order.type === "DINE_IN" ? "تناول داخل المطعم 🍽️" : "استلام من الفرع 🏢"}
                   </td>
                 </tr>
                 <tr>
@@ -170,10 +170,22 @@ export default async function AdminOrderDetailPage({ params }: OrderDetailPagePr
                   <td style={{ padding: "6px 0", fontWeight: 600 }}>{order.branchNameAr}</td>
                 </tr>
                 {order.type === "DELIVERY" && (
-                  <tr>
-                    <td style={{ padding: "6px 0", color: "#6b7280" }}>عنوان التوصيل:</td>
-                    <td style={{ padding: "6px 0", fontWeight: 600 }}>{order.deliveryAddress || "—"}</td>
-                  </tr>
+                  <>
+                    <tr>
+                      <td style={{ padding: "6px 0", color: "#6b7280" }}>منطقة التوصيل (لقطة وقت الطلب):</td>
+                      <td style={{ padding: "6px 0", fontWeight: 600 }}>{order.deliveryZoneNameAr || "—"}{order.deliveryZoneNameEn ? <span style={{color:'#64748b',fontWeight:400}}> ({order.deliveryZoneNameEn})</span> : null}</td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: "6px 0", color: "#6b7280" }}>عنوان التوصيل:</td>
+                      <td style={{ padding: "6px 0", fontWeight: 600 }}>{order.deliveryAddress || "—"}</td>
+                    </tr>
+                    {order.estimatedDeliveryMinutes != null && (
+                      <tr>
+                        <td style={{ padding: "6px 0", color: "#6b7280" }}>وقت التوصيل المتوقع (وقت الطلب):</td>
+                        <td style={{ padding: "6px 0", fontWeight: 600 }}>{order.estimatedDeliveryMinutes} دقيقة</td>
+                      </tr>
+                    )}
+                  </>
                 )}
                 <tr>
                   <td style={{ padding: "6px 0", color: "#6b7280" }}>طريقة الدفع:</td>
@@ -221,10 +233,18 @@ export default async function AdminOrderDetailPage({ params }: OrderDetailPagePr
                 <span>{fmt(order.subtotal)} {order.currency}</span>
               </div>
               {order.type === "DELIVERY" && (
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
-                  <span style={{ color: "#6b7280" }}>رسوم التوصيل:</span>
-                  <span>{fmt(order.deliveryFee)} {order.currency}</span>
-                </div>
+                <>
+                  <div style={{ display: "flex", justifyContent: "space-between" }}>
+                    <span style={{ color: "#6b7280" }}>رسوم التوصيل (لقطة وقت الطلب):</span>
+                    <span>{fmt(order.deliveryFee)} {order.currency}</span>
+                  </div>
+                  {order.deliveryMinimumOrder != null && (
+                    <div style={{ display: "flex", justifyContent: "space-between", color: "#64748b", fontSize: 13 }}>
+                      <span>الحد الأدنى للمنطقة وقت الطلب:</span>
+                      <span>{fmt(order.deliveryMinimumOrder)} {order.currency}</span>
+                    </div>
+                  )}
+                </>
               )}
               {order.serviceCharge > 0 && (
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
@@ -309,9 +329,11 @@ export default async function AdminOrderDetailPage({ params }: OrderDetailPagePr
                     </td>
                     <td style={{ padding: "10px" }}>
                       {item.appliedOffer ? (
-                        <span style={{ color: "#dc2626", fontSize: "12px", fontWeight: 600 }}>
-                          🏷️ {item.appliedOffer.title} (-{item.appliedOffer.discountPerUnit})
-                        </span>
+                        <div style={{ color: "#b91c1c", fontSize: "12px", fontWeight: 600, lineHeight:1.5 }}>
+                          <div>🏷️ {item.appliedOffer.title}{item.appliedOffer.badge ? ` (${item.appliedOffer.badge})` : ""}</div>
+                          <div style={{color:"#64748b",fontWeight:500}}>خصم الوحدة: -{item.appliedOffer.discountPerUnit} ج.م</div>
+                          {item.appliedOffer.originalUnitPrice != null && <div style={{color:"#64748b",fontWeight:500}}>قبل الخصم: {item.appliedOffer.originalUnitPrice} ج.م</div>}
+                        </div>
                       ) : (
                         "—"
                       )}

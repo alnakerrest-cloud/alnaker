@@ -55,6 +55,8 @@ export const ModelName = {
   Session: 'Session',
   RestaurantSettings: 'RestaurantSettings',
   Branch: 'Branch',
+  DeliveryZone: 'DeliveryZone',
+  BranchDeliveryZone: 'BranchDeliveryZone',
   Category: 'Category',
   Section: 'Section',
   Product: 'Product',
@@ -71,7 +73,8 @@ export const ModelName = {
   OfferCategoryTarget: 'OfferCategoryTarget',
   OfferLocationTarget: 'OfferLocationTarget',
   Order: 'Order',
-  OrderItem: 'OrderItem'
+  OrderItem: 'OrderItem',
+  CustomerAddress: 'CustomerAddress'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -156,6 +159,39 @@ export const BranchScalarFieldEnum = {
 } as const
 
 export type BranchScalarFieldEnum = (typeof BranchScalarFieldEnum)[keyof typeof BranchScalarFieldEnum]
+
+
+export const DeliveryZoneScalarFieldEnum = {
+  id: 'id',
+  nameAr: 'nameAr',
+  nameEn: 'nameEn',
+  descriptionAr: 'descriptionAr',
+  descriptionEn: 'descriptionEn',
+  cityAr: 'cityAr',
+  cityEn: 'cityEn',
+  aliases: 'aliases',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DeliveryZoneScalarFieldEnum = (typeof DeliveryZoneScalarFieldEnum)[keyof typeof DeliveryZoneScalarFieldEnum]
+
+
+export const BranchDeliveryZoneScalarFieldEnum = {
+  id: 'id',
+  branchId: 'branchId',
+  deliveryZoneId: 'deliveryZoneId',
+  isEnabled: 'isEnabled',
+  deliveryFee: 'deliveryFee',
+  minimumOrderAmount: 'minimumOrderAmount',
+  estimatedDeliveryMinutes: 'estimatedDeliveryMinutes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BranchDeliveryZoneScalarFieldEnum = (typeof BranchDeliveryZoneScalarFieldEnum)[keyof typeof BranchDeliveryZoneScalarFieldEnum]
 
 
 export const CategoryScalarFieldEnum = {
@@ -332,6 +368,7 @@ export const OfferScalarFieldEnum = {
   getQty: 'getQty',
   minOrderAmount: 'minOrderAmount',
   minQuantity: 'minQuantity',
+  allowedOrderTypes: 'allowedOrderTypes',
   startDate: 'startDate',
   endDate: 'endDate',
   isActive: 'isActive',
@@ -387,7 +424,12 @@ export const OrderScalarFieldEnum = {
   customerPhone: 'customerPhone',
   customerNotes: 'customerNotes',
   deliveryAddress: 'deliveryAddress',
+  deliveryZoneId: 'deliveryZoneId',
+  deliveryZoneNameAr: 'deliveryZoneNameAr',
+  deliveryZoneNameEn: 'deliveryZoneNameEn',
   deliveryFee: 'deliveryFee',
+  deliveryMinimumOrder: 'deliveryMinimumOrder',
+  estimatedDeliveryMinutes: 'estimatedDeliveryMinutes',
   branchId: 'branchId',
   subtotal: 'subtotal',
   totalDiscount: 'totalDiscount',
@@ -417,6 +459,28 @@ export const OrderItemScalarFieldEnum = {
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
+
+
+export const CustomerAddressScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  label: 'label',
+  city: 'city',
+  area: 'area',
+  street: 'street',
+  building: 'building',
+  floor: 'floor',
+  apartment: 'apartment',
+  notes: 'notes',
+  deliveryZoneId: 'deliveryZoneId',
+  deliveryZoneNameAr: 'deliveryZoneNameAr',
+  deliveryZoneNameEn: 'deliveryZoneNameEn',
+  isDefault: 'isDefault',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerAddressScalarFieldEnum = (typeof CustomerAddressScalarFieldEnum)[keyof typeof CustomerAddressScalarFieldEnum]
 
 
 export const SortOrder = {

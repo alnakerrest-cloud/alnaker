@@ -22,7 +22,7 @@ export type OrderStatus =
   | "CANCELLED"
   | "EXPIRED";
 
-export type OrderType = "DELIVERY" | "TAKEAWAY";
+export type OrderType = "DELIVERY" | "TAKEAWAY" | "DINE_IN";
 export type PaymentMethod = "CASH" | "CARD";
 // MenuMode is imported and re-exported from ./order-settings-types
 
@@ -37,7 +37,12 @@ export interface SelectedOptionSnapshot {
 export interface AppliedOfferSnapshot {
   id: string;
   title: string;
+  badge?: string;
+  offerType?: string;
   discountPerUnit: number;
+  totalDiscount?: number;
+  originalUnitPrice?: number;
+  finalUnitPrice?: number;
 }
 
 export interface OrderItemRecord {
@@ -90,6 +95,11 @@ export interface OrderRecord {
 
   // Delivery info
   deliveryAddress?: string;
+  deliveryZoneId?: string;
+  deliveryZoneNameAr?: string;
+  deliveryZoneNameEn?: string;
+  deliveryMinimumOrder?: number;
+  estimatedDeliveryMinutes?: number;
   deliveryFee: number;
 
   // Branch info
@@ -473,6 +483,11 @@ export interface CreateOrderParams {
   customerPhoneNormalized: string;
   customerNotes?: string;
   deliveryAddress?: string;
+  deliveryZoneId?: string;
+  deliveryZoneNameAr?: string;
+  deliveryZoneNameEn?: string;
+  deliveryMinimumOrder?: number;
+  estimatedDeliveryMinutes?: number;
   deliveryFee: number;
   branchId: string;
   branchNameAr: string;
@@ -549,8 +564,13 @@ export async function createOrder(params: CreateOrderParams): Promise<OrderRecor
     customerPhone: params.customerPhone,
     customerPhoneNormalized: params.customerPhoneNormalized,
     customerNotes: params.customerNotes,
-    deliveryAddress: params.deliveryAddress,
-    deliveryFee: params.deliveryFee,
+    deliveryAddress: params.type === 'DELIVERY' ? params.deliveryAddress : undefined,
+    deliveryZoneId: params.type === 'DELIVERY' ? params.deliveryZoneId : undefined,
+    deliveryZoneNameAr: params.type === 'DELIVERY' ? params.deliveryZoneNameAr : undefined,
+    deliveryZoneNameEn: params.type === 'DELIVERY' ? params.deliveryZoneNameEn : undefined,
+    deliveryMinimumOrder: params.type === 'DELIVERY' ? params.deliveryMinimumOrder : undefined,
+    estimatedDeliveryMinutes: params.type === 'DELIVERY' ? params.estimatedDeliveryMinutes : undefined,
+    deliveryFee: params.type === 'DELIVERY' ? params.deliveryFee : 0,
     branchId: params.branchId,
     branchNameAr: params.branchNameAr,
     branchNameEn: params.branchNameEn,
@@ -925,6 +945,7 @@ export async function updateOrderStatusAsync(
       await persistOrderToDb(result.order);
     } catch (e: any) {
       console.warn("[orders-store] updateOrderStatusAsync DB persist note:", e.message);
+      return { success: false, error: "تم تغيير الحالة محليًا لكن فشل حفظها في قاعدة البيانات. يرجى المحاولة مرة أخرى." };
     }
 
     // إنشاء إشعار حقيقي للعميل صاحب الطلب
@@ -940,6 +961,42 @@ export async function updateOrderStatusAsync(
     }
   }
   return result;
+}
+
+async function deleteOrderFromAllStores(order: OrderRecord): Promise<void> {
+  const orders = loadOrders().filter((o) => o.id !== order.id && o.orderNumber !== order.orderNumber);
+  saveOrders(orders);
+
+  const pool = getPgPool();
+  if (pool) {
+    await pool.query(`DELETE FROM "OrderStore" WHERE "id" = $1 OR "orderNumber" = $2`, [order.id, order.orderNumber]).catch(() => {});
+    // Best-effort cleanup for relational tables if they exist
+    await pool.query(`DELETE FROM "OrderItem" WHERE "orderId" IN (SELECT "id" FROM "Order" WHERE "orderNumber" = $1 OR "id" = $2)`, [order.orderNumber, order.id]).catch(() => {});
+    await pool.query(`DELETE FROM "Order" WHERE "orderNumber" = $1 OR "id" = $2`, [order.orderNumber, order.id]).catch(() => {});
+    await pool.query(`DELETE FROM "CustomerNotification" WHERE "orderNumber" = $1`, [order.orderNumber]).catch(() => {});
+  }
+}
+
+export async function deleteOrderAsync(identifier: string): Promise<{ success: boolean; deletedId?: string; deletedOrderNumber?: string; error?: string }> {
+  const order = await getOrderByIdAsync(identifier);
+  if (!order) return { success: false, error: "الطلب غير موجود" };
+  await deleteOrderFromAllStores(order);
+  return { success: true, deletedId: order.id, deletedOrderNumber: order.orderNumber };
+}
+
+export async function deleteOrdersAsync(ids: string[]): Promise<{ success: boolean; deleted: string[]; failed: { id: string; error: string }[] }> {
+  const deleted: string[] = [];
+  const failed: { id: string; error: string }[] = [];
+  for (const id of ids) {
+    try {
+      const res = await deleteOrderAsync(id);
+      if (res.success && res.deletedId) deleted.push(res.deletedId);
+      else failed.push({ id, error: res.error || "تعذر حذف الطلب" });
+    } catch (e: any) {
+      failed.push({ id, error: e?.message || "تعذر حذف الطلب" });
+    }
+  }
+  return { success: deleted.length > 0 || failed.length === 0, deleted, failed };
 }
 
 export interface ListOrdersQuery {

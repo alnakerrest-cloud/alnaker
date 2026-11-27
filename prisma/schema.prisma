@@ -121,8 +121,50 @@ model Branch {
   updatedAt      DateTime @updatedAt
 
   orders         Order[]
+  deliveryZoneConfigs BranchDeliveryZone[]
 
   @@index([isActive, sortOrder])
+}
+
+
+model DeliveryZone {
+  id            String   @id @default(cuid())
+  nameAr        String
+  nameEn        String?
+  descriptionAr String?
+  descriptionEn String?
+  cityAr        String?
+  cityEn        String?
+  aliases       String[] @default([])
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  branchConfigs BranchDeliveryZone[]
+  orders        Order[] @relation("DeliveryZoneOrders")
+  customerAddresses CustomerAddress[]
+
+  @@index([isActive, sortOrder])
+}
+
+model BranchDeliveryZone {
+  id                     String       @id @default(cuid())
+  branchId               String
+  deliveryZoneId         String
+  isEnabled              Boolean      @default(true)
+  deliveryFee            Decimal      @default(0) @db.Decimal(10, 2)
+  minimumOrderAmount     Decimal?     @db.Decimal(10, 2)
+  estimatedDeliveryMinutes Int?
+  createdAt              DateTime     @default(now())
+  updatedAt              DateTime     @updatedAt
+
+  branch       Branch       @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  deliveryZone DeliveryZone @relation(fields: [deliveryZoneId], references: [id], onDelete: Cascade)
+
+  @@unique([branchId, deliveryZoneId])
+  @@index([branchId, isEnabled])
+  @@index([deliveryZoneId])
 }
 
 model Category {
@@ -312,28 +354,29 @@ model ProductOptionGroup {
 }
 
 model Offer {
-  id             String                @id @default(cuid())
-  titleAr        String
-  titleEn        String?
-  descAr         String?
-  descEn         String?
-  offerType      OfferType             @default(PERCENTAGE)
-  discountValue  Decimal?              @db.Decimal(10, 2)
-  promoPrice     Decimal?              @db.Decimal(10, 2)
-  buyQty         Int?                  @default(1)
-  getQty         Int?                  @default(1)
-  minOrderAmount Decimal?              @db.Decimal(10, 2)
-  minQuantity    Int?                  @default(1)
-  startDate      DateTime?
-  endDate        DateTime?
-  isActive       Boolean               @default(false)
-  sortOrder      Int                   @default(0)
-  imageUrl       String?
-  imagePublicId  String?
-  badgeAr        String?               @default("عرض خاص")
-  badgeEn        String?               @default("Special Offer")
-  createdAt      DateTime              @default(now())
-  updatedAt      DateTime              @updatedAt
+  id              String                @id @default(cuid())
+  titleAr         String
+  titleEn         String?
+  descAr          String?
+  descEn          String?
+  offerType       OfferType             @default(PERCENTAGE)
+  discountValue   Decimal?              @db.Decimal(10, 2)
+  promoPrice      Decimal?              @db.Decimal(10, 2)
+  buyQty          Int?                  @default(1)
+  getQty          Int?                  @default(1)
+  minOrderAmount  Decimal?              @db.Decimal(10, 2)
+  minQuantity     Int?                  @default(1)
+  allowedOrderTypes OrderType[]         @default([DELIVERY, TAKEAWAY, DINE_IN])
+  startDate       DateTime?
+  endDate         DateTime?
+  isActive        Boolean               @default(false)
+  sortOrder       Int                   @default(0)
+  imageUrl        String?
+  imagePublicId   String?
+  badgeAr         String?               @default("عرض خاص")
+  badgeEn         String?               @default("Special Offer")
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
 
   productTargets  OfferProductTarget[]
   categoryTargets OfferCategoryTarget[]
@@ -385,6 +428,7 @@ model OfferLocationTarget {
 enum OrderType {
   DELIVERY
   TAKEAWAY
+  DINE_IN
 }
 
 enum OrderStatus {
@@ -415,7 +459,13 @@ model Order {
   
   // Delivery info
   deliveryAddress String?
+  deliveryZoneId  String?
+  deliveryZoneNameAr String?
+  deliveryZoneNameEn String?
+  deliveryZone    DeliveryZone? @relation("DeliveryZoneOrders", fields: [deliveryZoneId], references: [id], onDelete: SetNull)
   deliveryFee     Decimal?  @db.Decimal(10, 2)
+  deliveryMinimumOrder Decimal? @db.Decimal(10, 2)
+  estimatedDeliveryMinutes Int?
   branchId        String?
   branch          Branch?   @relation(fields: [branchId], references: [id], onDelete: SetNull)
   
@@ -460,3 +510,28 @@ model OrderItem {
   @@index([productId])
 }
 
+
+
+model CustomerAddress {
+  id                   String   @id @default(cuid())
+  customerId           String
+  label                String   @default("المنزل")
+  city                 String?
+  area                 String?
+  street               String
+  building             String?
+  floor                String?
+  apartment            String?
+  notes                String?
+  deliveryZoneId       String?
+  deliveryZoneNameAr   String?
+  deliveryZoneNameEn   String?
+  isDefault            Boolean  @default(false)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  deliveryZone DeliveryZone? @relation(fields: [deliveryZoneId], references: [id], onDelete: SetNull)
+
+  @@index([customerId])
+  @@index([deliveryZoneId])
+}

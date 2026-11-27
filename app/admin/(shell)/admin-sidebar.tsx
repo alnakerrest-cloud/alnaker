@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/admin/offers", label: "العروض والخصومات", icon: "🏷️" },
   { href: "/admin/addons", label: "الإضافات", icon: "➕" },
   { href: "/admin/branches", label: "الفروع", icon: "📍" },
+  { href: "/admin/delivery-zones", label: "مناطق التوصيل" },
   { href: "/admin/images", label: "إدارة الصور", icon: "🖼️" },
   { href: "/admin/import", label: "استيراد المنيو", icon: "📥" },
   { href: "/admin/users", label: "المستخدمون والصلاحيات", icon: "👥" },

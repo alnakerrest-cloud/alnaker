@@ -401,6 +401,8 @@ export const ModelName = {
   Session: 'Session',
   RestaurantSettings: 'RestaurantSettings',
   Branch: 'Branch',
+  DeliveryZone: 'DeliveryZone',
+  BranchDeliveryZone: 'BranchDeliveryZone',
   Category: 'Category',
   Section: 'Section',
   Product: 'Product',
@@ -417,7 +419,8 @@ export const ModelName = {
   OfferCategoryTarget: 'OfferCategoryTarget',
   OfferLocationTarget: 'OfferLocationTarget',
   Order: 'Order',
-  OrderItem: 'OrderItem'
+  OrderItem: 'OrderItem',
+  CustomerAddress: 'CustomerAddress'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -433,7 +436,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "adminUser" | "session" | "restaurantSettings" | "branch" | "category" | "section" | "product" | "productVariant" | "productImage" | "importJob" | "importItem" | "auditLog" | "optionGroup" | "optionItem" | "productOptionGroup" | "offer" | "offerProductTarget" | "offerCategoryTarget" | "offerLocationTarget" | "order" | "orderItem"
+    modelProps: "adminUser" | "session" | "restaurantSettings" | "branch" | "deliveryZone" | "branchDeliveryZone" | "category" | "section" | "product" | "productVariant" | "productImage" | "importJob" | "importItem" | "auditLog" | "optionGroup" | "optionItem" | "productOptionGroup" | "offer" | "offerProductTarget" | "offerCategoryTarget" | "offerLocationTarget" | "order" | "orderItem" | "customerAddress"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -730,6 +733,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.BranchCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.BranchCountAggregateOutputType> | number
+        }
+      }
+    }
+    DeliveryZone: {
+      payload: Prisma.$DeliveryZonePayload<ExtArgs>
+      fields: Prisma.DeliveryZoneFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DeliveryZoneFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryZonePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DeliveryZoneFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryZonePayload>
+        }
+        findFirst: {
+          args: Prisma.DeliveryZoneFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryZonePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DeliveryZoneFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryZonePayload>
+        }
+        findMany: {
+          args: Prisma.DeliveryZoneFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryZonePayload>[]
+        }
+        create: {
+          args: Prisma.DeliveryZoneCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryZonePayload>
+        }
+        createMany: {
+          args: Prisma.DeliveryZoneCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DeliveryZoneCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryZonePayload>[]
+        }
+        delete: {
+          args: Prisma.DeliveryZoneDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryZonePayload>
+        }
+        update: {
+          args: Prisma.DeliveryZoneUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryZonePayload>
+        }
+        deleteMany: {
+          args: Prisma.DeliveryZoneDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DeliveryZoneUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DeliveryZoneUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryZonePayload>[]
+        }
+        upsert: {
+          args: Prisma.DeliveryZoneUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DeliveryZonePayload>
+        }
+        aggregate: {
+          args: Prisma.DeliveryZoneAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDeliveryZone>
+        }
+        groupBy: {
+          args: Prisma.DeliveryZoneGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DeliveryZoneGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DeliveryZoneCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DeliveryZoneCountAggregateOutputType> | number
+        }
+      }
+    }
+    BranchDeliveryZone: {
+      payload: Prisma.$BranchDeliveryZonePayload<ExtArgs>
+      fields: Prisma.BranchDeliveryZoneFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BranchDeliveryZoneFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchDeliveryZonePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BranchDeliveryZoneFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchDeliveryZonePayload>
+        }
+        findFirst: {
+          args: Prisma.BranchDeliveryZoneFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchDeliveryZonePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BranchDeliveryZoneFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchDeliveryZonePayload>
+        }
+        findMany: {
+          args: Prisma.BranchDeliveryZoneFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchDeliveryZonePayload>[]
+        }
+        create: {
+          args: Prisma.BranchDeliveryZoneCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchDeliveryZonePayload>
+        }
+        createMany: {
+          args: Prisma.BranchDeliveryZoneCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BranchDeliveryZoneCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchDeliveryZonePayload>[]
+        }
+        delete: {
+          args: Prisma.BranchDeliveryZoneDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchDeliveryZonePayload>
+        }
+        update: {
+          args: Prisma.BranchDeliveryZoneUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchDeliveryZonePayload>
+        }
+        deleteMany: {
+          args: Prisma.BranchDeliveryZoneDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BranchDeliveryZoneUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BranchDeliveryZoneUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchDeliveryZonePayload>[]
+        }
+        upsert: {
+          args: Prisma.BranchDeliveryZoneUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchDeliveryZonePayload>
+        }
+        aggregate: {
+          args: Prisma.BranchDeliveryZoneAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBranchDeliveryZone>
+        }
+        groupBy: {
+          args: Prisma.BranchDeliveryZoneGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BranchDeliveryZoneGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BranchDeliveryZoneCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BranchDeliveryZoneCountAggregateOutputType> | number
         }
       }
     }
@@ -1991,6 +2142,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CustomerAddress: {
+      payload: Prisma.$CustomerAddressPayload<ExtArgs>
+      fields: Prisma.CustomerAddressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerAddressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAddressPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerAddressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAddressPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerAddressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAddressPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerAddressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAddressPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerAddressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAddressPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerAddressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAddressPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerAddressCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CustomerAddressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAddressPayload>[]
+        }
+        delete: {
+          args: Prisma.CustomerAddressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAddressPayload>
+        }
+        update: {
+          args: Prisma.CustomerAddressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAddressPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerAddressDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerAddressUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CustomerAddressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAddressPayload>[]
+        }
+        upsert: {
+          args: Prisma.CustomerAddressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerAddressPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerAddressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerAddress>
+        }
+        groupBy: {
+          args: Prisma.CustomerAddressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerAddressGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerAddressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerAddressCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2096,6 +2321,39 @@ export const BranchScalarFieldEnum = {
 } as const
 
 export type BranchScalarFieldEnum = (typeof BranchScalarFieldEnum)[keyof typeof BranchScalarFieldEnum]
+
+
+export const DeliveryZoneScalarFieldEnum = {
+  id: 'id',
+  nameAr: 'nameAr',
+  nameEn: 'nameEn',
+  descriptionAr: 'descriptionAr',
+  descriptionEn: 'descriptionEn',
+  cityAr: 'cityAr',
+  cityEn: 'cityEn',
+  aliases: 'aliases',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DeliveryZoneScalarFieldEnum = (typeof DeliveryZoneScalarFieldEnum)[keyof typeof DeliveryZoneScalarFieldEnum]
+
+
+export const BranchDeliveryZoneScalarFieldEnum = {
+  id: 'id',
+  branchId: 'branchId',
+  deliveryZoneId: 'deliveryZoneId',
+  isEnabled: 'isEnabled',
+  deliveryFee: 'deliveryFee',
+  minimumOrderAmount: 'minimumOrderAmount',
+  estimatedDeliveryMinutes: 'estimatedDeliveryMinutes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BranchDeliveryZoneScalarFieldEnum = (typeof BranchDeliveryZoneScalarFieldEnum)[keyof typeof BranchDeliveryZoneScalarFieldEnum]
 
 
 export const CategoryScalarFieldEnum = {
@@ -2272,6 +2530,7 @@ export const OfferScalarFieldEnum = {
   getQty: 'getQty',
   minOrderAmount: 'minOrderAmount',
   minQuantity: 'minQuantity',
+  allowedOrderTypes: 'allowedOrderTypes',
   startDate: 'startDate',
   endDate: 'endDate',
   isActive: 'isActive',
@@ -2327,7 +2586,12 @@ export const OrderScalarFieldEnum = {
   customerPhone: 'customerPhone',
   customerNotes: 'customerNotes',
   deliveryAddress: 'deliveryAddress',
+  deliveryZoneId: 'deliveryZoneId',
+  deliveryZoneNameAr: 'deliveryZoneNameAr',
+  deliveryZoneNameEn: 'deliveryZoneNameEn',
   deliveryFee: 'deliveryFee',
+  deliveryMinimumOrder: 'deliveryMinimumOrder',
+  estimatedDeliveryMinutes: 'estimatedDeliveryMinutes',
   branchId: 'branchId',
   subtotal: 'subtotal',
   totalDiscount: 'totalDiscount',
@@ -2357,6 +2621,28 @@ export const OrderItemScalarFieldEnum = {
 } as const
 
 export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
+
+
+export const CustomerAddressScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  label: 'label',
+  city: 'city',
+  area: 'area',
+  street: 'street',
+  building: 'building',
+  floor: 'floor',
+  apartment: 'apartment',
+  notes: 'notes',
+  deliveryZoneId: 'deliveryZoneId',
+  deliveryZoneNameAr: 'deliveryZoneNameAr',
+  deliveryZoneNameEn: 'deliveryZoneNameEn',
+  isDefault: 'isDefault',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerAddressScalarFieldEnum = (typeof CustomerAddressScalarFieldEnum)[keyof typeof CustomerAddressScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2582,16 +2868,16 @@ export type ListEnumOfferTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
 
 
 /**
- * Reference to a field of type 'OrderType'
+ * Reference to a field of type 'OrderType[]'
  */
-export type EnumOrderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderType'>
+export type ListEnumOrderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderType[]'>
     
 
 
 /**
- * Reference to a field of type 'OrderType[]'
+ * Reference to a field of type 'OrderType'
  */
-export type ListEnumOrderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderType[]'>
+export type EnumOrderTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderType'>
     
 
 
@@ -2791,6 +3077,8 @@ export type GlobalOmitConfig = {
   session?: Prisma.SessionOmit
   restaurantSettings?: Prisma.RestaurantSettingsOmit
   branch?: Prisma.BranchOmit
+  deliveryZone?: Prisma.DeliveryZoneOmit
+  branchDeliveryZone?: Prisma.BranchDeliveryZoneOmit
   category?: Prisma.CategoryOmit
   section?: Prisma.SectionOmit
   product?: Prisma.ProductOmit
@@ -2808,6 +3096,7 @@ export type GlobalOmitConfig = {
   offerLocationTarget?: Prisma.OfferLocationTargetOmit
   order?: Prisma.OrderOmit
   orderItem?: Prisma.OrderItemOmit
+  customerAddress?: Prisma.CustomerAddressOmit
 }
 
 /* Types for Logging */

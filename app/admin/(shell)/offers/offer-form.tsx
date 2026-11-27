@@ -1,5 +1,5 @@
 "use client";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -22,6 +22,7 @@ export type OfferFormValues = {
   getQty?: number | null;
   minOrderAmount?: number | null;
   minQuantity?: number | null;
+  allowedOrderTypes?: ("DELIVERY"|"TAKEAWAY"|"DINE_IN")[];
   startDate?: string | null;
   endDate?: string | null;
   isActive: boolean;
@@ -56,6 +57,7 @@ const empty: OfferFormValues = {
   getQty: 1,
   minOrderAmount: null,
   minQuantity: 1,
+  allowedOrderTypes: ["DELIVERY","TAKEAWAY","DINE_IN"],
   startDate: null,
   endDate: null,
   isActive: false, // Created inactive by default per instructions
@@ -85,7 +87,54 @@ export default function OfferForm({
   const [selectedProductIds, setSelectedProductIds] = useState<string[]>(v.productIds);
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<string[]>(v.categoryIds);
   const [selectedLocationIds, setSelectedLocationIds] = useState<string[]>(v.locationIds);
+  const [selectedOrderTypes, setSelectedOrderTypes] = useState<("DELIVERY"|"TAKEAWAY"|"DINE_IN")[]>(v.allowedOrderTypes?.length ? v.allowedOrderTypes : ["DELIVERY","TAKEAWAY","DINE_IN"]);
   const [productSearch, setProductSearch] = useState("");
+  const [existingOffers, setExistingOffers] = useState<any[]>([]);
+  const [loadingExisting, setLoadingExisting] = useState(false);
+  const [loadExistingError, setLoadExistingError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoadingExisting(true);
+    fetch("/api/admin/offers", { cache: "no-store" })
+      .then((r) => r.ok ? r.json() : Promise.reject(new Error("load_failed")))
+      .then((data) => { if (!cancelled) setExistingOffers(Array.isArray(data?.offers) ? data.offers : []); })
+      .catch(() => { if (!cancelled) setLoadExistingError("تعذر تحميل قائمة العروض الحالية."); })
+      .finally(() => { if (!cancelled) setLoadingExisting(false); });
+    return () => { cancelled = true; };
+  }, []);
+
+  async function loadExistingOffer(offerId: string) {
+    if (!offerId) return;
+    setLoadExistingError(null);
+    try {
+      const res = await fetch(`/api/admin/offers/${offerId}`, { cache: "no-store" });
+      if (!res.ok) throw new Error("failed");
+      const data = await res.json();
+      const o = data?.offer;
+      if (!o) throw new Error("missing");
+      const setVal = (name: string, value: any) => {
+        const el = document.querySelector(`[name="${name}"]`) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
+        if (!el) return;
+        if (el instanceof HTMLInputElement && el.type === "checkbox") el.checked = Boolean(value);
+        else el.value = value ?? "";
+      };
+      setVal("titleAr", o.titleAr); setVal("titleEn", o.titleEn); setVal("descAr", o.descAr); setVal("descEn", o.descEn);
+      setVal("badgeAr", o.badgeAr); setVal("badgeEn", o.badgeEn); setVal("discountValue", o.discountValue);
+      setVal("promoPrice", o.promoPrice); setVal("buyQty", o.buyQty); setVal("getQty", o.getQty);
+      setVal("minOrderAmount", o.minOrderAmount); setVal("minQuantity", o.minQuantity); setVal("sortOrder", o.sortOrder);
+      setVal("isActive", o.isActive);
+      setVal("startDate", o.startDate ? new Date(o.startDate).toISOString().slice(0,16) : "");
+      setVal("endDate", o.endDate ? new Date(o.endDate).toISOString().slice(0,16) : "");
+      setOfferType(o.offerType);
+      setSelectedProductIds((o.productTargets || []).map((t: any) => t.productId));
+      setSelectedCategoryIds((o.categoryTargets || []).map((t: any) => t.categoryId));
+      setSelectedLocationIds((o.locationTargets || []).map((t: any) => t.targetLocationId));
+      setSelectedOrderTypes(Array.isArray(o.allowedOrderTypes) && o.allowedOrderTypes.length ? o.allowedOrderTypes : ["DELIVERY","TAKEAWAY","DINE_IN"]);
+    } catch {
+      setLoadExistingError("تعذر تحميل بيانات العرض المحدد.");
+    }
+  }
 
   useEffect(() => {
     if (state.ok) {
@@ -130,6 +179,19 @@ export default function OfferForm({
         <input type="hidden" name="productIds" value={JSON.stringify(selectedProductIds)} />
         <input type="hidden" name="categoryIds" value={JSON.stringify(selectedCategoryIds)} />
         <input type="hidden" name="locationIds" value={JSON.stringify(selectedLocationIds)} />
+        <input type="hidden" name="allowedOrderTypes" value={JSON.stringify(selectedOrderTypes)} />
+
+        {!initial?.id && (
+          <div className="admin-field" style={{marginBottom:16,padding:12,border:'1px solid #e2e8f0',borderRadius:10,background:'#f8fafc'}}>
+            <label>تحميل عرض موجود تلقائيًا (اختياري)</label>
+            <select defaultValue="" onChange={(e)=>loadExistingOffer(e.target.value)} disabled={loadingExisting}>
+              <option value="">{loadingExisting ? 'جارٍ تحميل العروض...' : 'اختر عرضًا لملء البيانات تلقائيًا'}</option>
+              {existingOffers.map((o:any)=>(<option key={o.id} value={o.id}>{o.titleAr} — {o.isActive ? 'نشط' : 'غير نشط'}</option>))}
+            </select>
+            {loadExistingError && <span className="hint" style={{color:'#b91c1c'}}>{loadExistingError}</span>}
+            <span className="hint">سيتم ملء الحقول من بيانات العرض الفعلية دون إنشاء نسخة تلقائيًا حتى تضغط حفظ.</span>
+          </div>
+        )}
 
         {/* 1. Basic Info */}
         <h3 style={{ margin: "4px 0 12px", color: "var(--brand)", fontSize: "1.1rem" }}>
@@ -434,6 +496,15 @@ export default function OfferForm({
           )}
         </div>
 
+
+        <h3 style={{ margin: "16px 0 8px", color: "var(--brand)", fontSize: "1.1rem" }}>أنواع الطلب المسموح بها</h3>
+        <p className="hint" style={{ marginBottom: "12px" }}>حدد أين يمكن تطبيق العرض: صالة، تيك أواي، توصيل، أو أي توليفة.</p>
+        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "16px" }}>
+          {([["DELIVERY","توصيل"],["TAKEAWAY","تيك أواي"],["DINE_IN","صالة / داخل المطعم"]] as const).map(([val,label])=>{
+            const checked = selectedOrderTypes.includes(val);
+            return <button key={val} type="button" className={`admin-btn${checked ? " admin-btn-primary" : ""}`} onClick={()=>setSelectedOrderTypes(prev=> checked ? (prev.length>1 ? prev.filter(x=>x!==val) : prev) : [...prev,val])}>{checked?"✓ ":"+ "}{label}</button>;
+          })}
+        </div>
         {/* 5. Target Branches */}
         <h3 style={{ margin: "16px 0 8px", color: "var(--brand)", fontSize: "1.1rem" }}>
           الفروع المشمولة بالعرض

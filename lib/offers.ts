@@ -1,6 +1,9 @@
-import type { Locale } from './i18n';
+﻿import type { Locale } from './i18n';
 
 export type OfferType = 'PERCENTAGE' | 'FIXED_AMOUNT' | 'SPECIAL_PRICE' | 'BUNDLE' | 'BUY_X_GET_Y';
+
+export type OfferOrderType = 'DELIVERY' | 'TAKEAWAY' | 'DINE_IN'; // DINE_IN kept for admin offer targeting only
+export const ALL_OFFER_ORDER_TYPES: OfferOrderType[] = ['DELIVERY', 'TAKEAWAY', 'DINE_IN'];
 
 export type VOffer = {
   id: string;
@@ -17,6 +20,7 @@ export type VOffer = {
   getQty?: number | null;
   minOrderAmount?: number | null;
   minQuantity?: number | null;
+  allowedOrderTypes: OfferOrderType[];
   startDate?: string | null;
   endDate?: string | null;
   isActive: boolean;
@@ -57,16 +61,56 @@ export type PricingResult = {
  * Evaluates candidate offers, validates branch eligibility and min quantities,
  * and picks the best discount without unapproved double-stacking.
  */
+export function isOfferCurrentlyActive(offer: Pick<VOffer, 'isActive' | 'startDate' | 'endDate'>, now = new Date()): boolean {
+  if (!offer.isActive) return false;
+  if (offer.startDate) {
+    const start = new Date(offer.startDate);
+    if (!Number.isNaN(start.getTime()) && start > now) return false;
+  }
+  if (offer.endDate) {
+    const end = new Date(offer.endDate);
+    if (!Number.isNaN(end.getTime()) && end < now) return false;
+  }
+  return true;
+}
+
+export function getOfferStatus(offer: Pick<VOffer, 'isActive' | 'startDate' | 'endDate'>, now = new Date()): 'inactive' | 'scheduled' | 'expired' | 'active' {
+  if (!offer.isActive) return 'inactive';
+  if (offer.startDate) {
+    const start = new Date(offer.startDate);
+    if (!Number.isNaN(start.getTime()) && start > now) return 'scheduled';
+  }
+  if (offer.endDate) {
+    const end = new Date(offer.endDate);
+    if (!Number.isNaN(end.getTime()) && end < now) return 'expired';
+  }
+  return 'active';
+}
+
+export function normalizeOfferOrderTypes(types?: string[] | null): OfferOrderType[] {
+  const allowed = new Set<OfferOrderType>(ALL_OFFER_ORDER_TYPES);
+  const cleaned = (types || []).filter((t): t is OfferOrderType => allowed.has(t as OfferOrderType));
+  return cleaned.length > 0 ? Array.from(new Set(cleaned)) : [...ALL_OFFER_ORDER_TYPES];
+}
+
+export function isOfferAllowedForOrderType(offer: Pick<VOffer, 'allowedOrderTypes'>, orderType?: string | null): boolean {
+  if (!orderType) return true;
+  const normalized = normalizeOfferOrderTypes(offer.allowedOrderTypes);
+  return normalized.includes(orderType as OfferOrderType);
+}
+
 export function calculateOfferDiscount(params: {
   productId: string;
   categoryId?: string;
   unitPrice: number;
   quantity: number;
   branchId?: string | null;
+  orderType?: 'DELIVERY' | 'TAKEAWAY' | 'DINE_IN' | null;
   activeOffers: VOffer[];
   locale?: Locale;
+  now?: Date;
 }): PricingResult {
-  const { productId, categoryId, unitPrice, quantity, branchId, activeOffers, locale = 'ar' } = params;
+  const { productId, categoryId, unitPrice, quantity, branchId, orderType, activeOffers, locale = 'ar', now = new Date() } = params;
   const totalOriginal = Math.round(unitPrice * quantity * 100) / 100;
 
   if (!activeOffers || activeOffers.length === 0 || unitPrice <= 0 || quantity <= 0) {
@@ -82,7 +126,8 @@ export function calculateOfferDiscount(params: {
 
   // 1. Filter candidate offers applicable to this item and selected branch
   const candidates = activeOffers.filter((o) => {
-    if (!o.isActive) return false;
+    if (!isOfferCurrentlyActive(o, now)) return false;
+    if (!isOfferAllowedForOrderType(o, orderType)) return false;
 
     // Check branch / location target
     if (o.locationIds && o.locationIds.length > 0) {
@@ -127,7 +172,7 @@ export function calculateOfferDiscount(params: {
     };
   }
 
-  // 2. Calculate savings for each candidate and choose best (or highest priority sortOrder)
+  // 2. Calculate savings for each candidate and choose best (highest discount, then sortOrder asc)
   let bestOffer: VOffer | null = null;
   let bestDiscountPerUnit = 0;
   let bestTotalDiscount = 0;
@@ -159,7 +204,9 @@ export function calculateOfferDiscount(params: {
       }
     }
 
-    if (totDisc > bestTotalDiscount) {
+    if (totDisc <= 0) continue;
+    const isBetter = !bestOffer || totDisc > bestTotalDiscount || (totDisc === bestTotalDiscount && offer.sortOrder < bestOffer.sortOrder);
+    if (isBetter) {
       bestTotalDiscount = totDisc;
       bestDiscountPerUnit = discPerUnit;
       bestOffer = offer;
@@ -197,3 +244,4 @@ export function calculateOfferDiscount(params: {
     finalLineTotal,
   };
 }
+

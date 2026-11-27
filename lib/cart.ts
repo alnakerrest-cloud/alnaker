@@ -36,6 +36,9 @@ export type CartItem = {
   notes?: string;
   img?: string;
   categoryIcon?: string;
+  offerId?: string;
+  offerTitle?: string;
+  offerBadge?: string;
 };
 
 export type MissingOptionGroup = {

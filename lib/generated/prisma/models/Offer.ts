@@ -109,6 +109,7 @@ export type OfferCountAggregateOutputType = {
   getQty: number
   minOrderAmount: number
   minQuantity: number
+  allowedOrderTypes: number
   startDate: number
   endDate: number
   isActive: number
@@ -206,6 +207,7 @@ export type OfferCountAggregateInputType = {
   getQty?: true
   minOrderAmount?: true
   minQuantity?: true
+  allowedOrderTypes?: true
   startDate?: true
   endDate?: true
   isActive?: true
@@ -318,6 +320,7 @@ export type OfferGroupByOutputType = {
   getQty: number | null
   minOrderAmount: runtime.Decimal | null
   minQuantity: number | null
+  allowedOrderTypes: $Enums.OrderType[]
   startDate: Date | null
   endDate: Date | null
   isActive: boolean
@@ -366,6 +369,7 @@ export type OfferWhereInput = {
   getQty?: Prisma.IntNullableFilter<"Offer"> | number | null
   minOrderAmount?: Prisma.DecimalNullableFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.IntNullableFilter<"Offer"> | number | null
+  allowedOrderTypes?: Prisma.EnumOrderTypeNullableListFilter<"Offer">
   startDate?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   endDate?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   isActive?: Prisma.BoolFilter<"Offer"> | boolean
@@ -394,6 +398,7 @@ export type OfferOrderByWithRelationInput = {
   getQty?: Prisma.SortOrderInput | Prisma.SortOrder
   minOrderAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   minQuantity?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowedOrderTypes?: Prisma.SortOrder
   startDate?: Prisma.SortOrderInput | Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -425,6 +430,7 @@ export type OfferWhereUniqueInput = Prisma.AtLeast<{
   getQty?: Prisma.IntNullableFilter<"Offer"> | number | null
   minOrderAmount?: Prisma.DecimalNullableFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.IntNullableFilter<"Offer"> | number | null
+  allowedOrderTypes?: Prisma.EnumOrderTypeNullableListFilter<"Offer">
   startDate?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   endDate?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
   isActive?: Prisma.BoolFilter<"Offer"> | boolean
@@ -453,6 +459,7 @@ export type OfferOrderByWithAggregationInput = {
   getQty?: Prisma.SortOrderInput | Prisma.SortOrder
   minOrderAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   minQuantity?: Prisma.SortOrderInput | Prisma.SortOrder
+  allowedOrderTypes?: Prisma.SortOrder
   startDate?: Prisma.SortOrderInput | Prisma.SortOrder
   endDate?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -486,6 +493,7 @@ export type OfferScalarWhereWithAggregatesInput = {
   getQty?: Prisma.IntNullableWithAggregatesFilter<"Offer"> | number | null
   minOrderAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.IntNullableWithAggregatesFilter<"Offer"> | number | null
+  allowedOrderTypes?: Prisma.EnumOrderTypeNullableListFilter<"Offer">
   startDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Offer"> | Date | string | null
   endDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Offer"> | Date | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Offer"> | boolean
@@ -511,6 +519,7 @@ export type OfferCreateInput = {
   getQty?: number | null
   minOrderAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: number | null
+  allowedOrderTypes?: Prisma.OfferCreateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Date | string | null
   endDate?: Date | string | null
   isActive?: boolean
@@ -539,6 +548,7 @@ export type OfferUncheckedCreateInput = {
   getQty?: number | null
   minOrderAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: number | null
+  allowedOrderTypes?: Prisma.OfferCreateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Date | string | null
   endDate?: Date | string | null
   isActive?: boolean
@@ -567,6 +577,7 @@ export type OfferUpdateInput = {
   getQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minOrderAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  allowedOrderTypes?: Prisma.OfferUpdateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -595,6 +606,7 @@ export type OfferUncheckedUpdateInput = {
   getQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minOrderAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  allowedOrderTypes?: Prisma.OfferUpdateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -623,6 +635,7 @@ export type OfferCreateManyInput = {
   getQty?: number | null
   minOrderAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: number | null
+  allowedOrderTypes?: Prisma.OfferCreateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Date | string | null
   endDate?: Date | string | null
   isActive?: boolean
@@ -648,6 +661,7 @@ export type OfferUpdateManyMutationInput = {
   getQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minOrderAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  allowedOrderTypes?: Prisma.OfferUpdateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -673,6 +687,7 @@ export type OfferUncheckedUpdateManyInput = {
   getQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minOrderAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  allowedOrderTypes?: Prisma.OfferUpdateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -683,6 +698,14 @@ export type OfferUncheckedUpdateManyInput = {
   badgeEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type EnumOrderTypeNullableListFilter<$PrismaModel = never> = {
+  equals?: $Enums.OrderType[] | Prisma.ListEnumOrderTypeFieldRefInput<$PrismaModel> | null
+  has?: $Enums.OrderType | Prisma.EnumOrderTypeFieldRefInput<$PrismaModel> | null
+  hasEvery?: $Enums.OrderType[] | Prisma.ListEnumOrderTypeFieldRefInput<$PrismaModel>
+  hasSome?: $Enums.OrderType[] | Prisma.ListEnumOrderTypeFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type OfferCountOrderByAggregateInput = {
@@ -698,6 +721,7 @@ export type OfferCountOrderByAggregateInput = {
   getQty?: Prisma.SortOrder
   minOrderAmount?: Prisma.SortOrder
   minQuantity?: Prisma.SortOrder
+  allowedOrderTypes?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
@@ -785,16 +809,17 @@ export type OfferScalarRelationFilter = {
   isNot?: Prisma.OfferWhereInput
 }
 
+export type OfferCreateallowedOrderTypesInput = {
+  set: $Enums.OrderType[]
+}
+
 export type EnumOfferTypeFieldUpdateOperationsInput = {
   set?: $Enums.OfferType
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type OfferUpdateallowedOrderTypesInput = {
+  set?: $Enums.OrderType[]
+  push?: $Enums.OrderType | $Enums.OrderType[]
 }
 
 export type OfferCreateNestedOneWithoutProductTargetsInput = {
@@ -852,6 +877,7 @@ export type OfferCreateWithoutProductTargetsInput = {
   getQty?: number | null
   minOrderAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: number | null
+  allowedOrderTypes?: Prisma.OfferCreateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Date | string | null
   endDate?: Date | string | null
   isActive?: boolean
@@ -879,6 +905,7 @@ export type OfferUncheckedCreateWithoutProductTargetsInput = {
   getQty?: number | null
   minOrderAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: number | null
+  allowedOrderTypes?: Prisma.OfferCreateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Date | string | null
   endDate?: Date | string | null
   isActive?: boolean
@@ -922,6 +949,7 @@ export type OfferUpdateWithoutProductTargetsInput = {
   getQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minOrderAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  allowedOrderTypes?: Prisma.OfferUpdateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -949,6 +977,7 @@ export type OfferUncheckedUpdateWithoutProductTargetsInput = {
   getQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minOrderAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  allowedOrderTypes?: Prisma.OfferUpdateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -976,6 +1005,7 @@ export type OfferCreateWithoutCategoryTargetsInput = {
   getQty?: number | null
   minOrderAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: number | null
+  allowedOrderTypes?: Prisma.OfferCreateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Date | string | null
   endDate?: Date | string | null
   isActive?: boolean
@@ -1003,6 +1033,7 @@ export type OfferUncheckedCreateWithoutCategoryTargetsInput = {
   getQty?: number | null
   minOrderAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: number | null
+  allowedOrderTypes?: Prisma.OfferCreateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Date | string | null
   endDate?: Date | string | null
   isActive?: boolean
@@ -1046,6 +1077,7 @@ export type OfferUpdateWithoutCategoryTargetsInput = {
   getQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minOrderAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  allowedOrderTypes?: Prisma.OfferUpdateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1073,6 +1105,7 @@ export type OfferUncheckedUpdateWithoutCategoryTargetsInput = {
   getQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minOrderAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  allowedOrderTypes?: Prisma.OfferUpdateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1100,6 +1133,7 @@ export type OfferCreateWithoutLocationTargetsInput = {
   getQty?: number | null
   minOrderAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: number | null
+  allowedOrderTypes?: Prisma.OfferCreateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Date | string | null
   endDate?: Date | string | null
   isActive?: boolean
@@ -1127,6 +1161,7 @@ export type OfferUncheckedCreateWithoutLocationTargetsInput = {
   getQty?: number | null
   minOrderAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: number | null
+  allowedOrderTypes?: Prisma.OfferCreateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Date | string | null
   endDate?: Date | string | null
   isActive?: boolean
@@ -1170,6 +1205,7 @@ export type OfferUpdateWithoutLocationTargetsInput = {
   getQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minOrderAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  allowedOrderTypes?: Prisma.OfferUpdateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1197,6 +1233,7 @@ export type OfferUncheckedUpdateWithoutLocationTargetsInput = {
   getQty?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   minOrderAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   minQuantity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  allowedOrderTypes?: Prisma.OfferUpdateallowedOrderTypesInput | $Enums.OrderType[]
   startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1273,6 +1310,7 @@ export type OfferSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   getQty?: boolean
   minOrderAmount?: boolean
   minQuantity?: boolean
+  allowedOrderTypes?: boolean
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
@@ -1302,6 +1340,7 @@ export type OfferSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   getQty?: boolean
   minOrderAmount?: boolean
   minQuantity?: boolean
+  allowedOrderTypes?: boolean
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
@@ -1327,6 +1366,7 @@ export type OfferSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   getQty?: boolean
   minOrderAmount?: boolean
   minQuantity?: boolean
+  allowedOrderTypes?: boolean
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
@@ -1352,6 +1392,7 @@ export type OfferSelectScalar = {
   getQty?: boolean
   minOrderAmount?: boolean
   minQuantity?: boolean
+  allowedOrderTypes?: boolean
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
@@ -1364,7 +1405,7 @@ export type OfferSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OfferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titleAr" | "titleEn" | "descAr" | "descEn" | "offerType" | "discountValue" | "promoPrice" | "buyQty" | "getQty" | "minOrderAmount" | "minQuantity" | "startDate" | "endDate" | "isActive" | "sortOrder" | "imageUrl" | "imagePublicId" | "badgeAr" | "badgeEn" | "createdAt" | "updatedAt", ExtArgs["result"]["offer"]>
+export type OfferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titleAr" | "titleEn" | "descAr" | "descEn" | "offerType" | "discountValue" | "promoPrice" | "buyQty" | "getQty" | "minOrderAmount" | "minQuantity" | "allowedOrderTypes" | "startDate" | "endDate" | "isActive" | "sortOrder" | "imageUrl" | "imagePublicId" | "badgeAr" | "badgeEn" | "createdAt" | "updatedAt", ExtArgs["result"]["offer"]>
 export type OfferInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   productTargets?: boolean | Prisma.Offer$productTargetsArgs<ExtArgs>
   categoryTargets?: boolean | Prisma.Offer$categoryTargetsArgs<ExtArgs>
@@ -1394,6 +1435,7 @@ export type $OfferPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     getQty: number | null
     minOrderAmount: runtime.Decimal | null
     minQuantity: number | null
+    allowedOrderTypes: $Enums.OrderType[]
     startDate: Date | null
     endDate: Date | null
     isActive: boolean
@@ -1842,6 +1884,7 @@ export interface OfferFieldRefs {
   readonly getQty: Prisma.FieldRef<"Offer", 'Int'>
   readonly minOrderAmount: Prisma.FieldRef<"Offer", 'Decimal'>
   readonly minQuantity: Prisma.FieldRef<"Offer", 'Int'>
+  readonly allowedOrderTypes: Prisma.FieldRef<"Offer", 'OrderType[]'>
   readonly startDate: Prisma.FieldRef<"Offer", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"Offer", 'DateTime'>
   readonly isActive: Prisma.FieldRef<"Offer", 'Boolean'>

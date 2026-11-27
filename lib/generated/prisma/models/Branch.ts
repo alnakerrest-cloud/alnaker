@@ -305,6 +305,7 @@ export type BranchWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   orders?: Prisma.OrderListRelationFilter
+  deliveryZoneConfigs?: Prisma.BranchDeliveryZoneListRelationFilter
 }
 
 export type BranchOrderByWithRelationInput = {
@@ -325,6 +326,7 @@ export type BranchOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   orders?: Prisma.OrderOrderByRelationAggregateInput
+  deliveryZoneConfigs?: Prisma.BranchDeliveryZoneOrderByRelationAggregateInput
 }
 
 export type BranchWhereUniqueInput = Prisma.AtLeast<{
@@ -348,6 +350,7 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   orders?: Prisma.OrderListRelationFilter
+  deliveryZoneConfigs?: Prisma.BranchDeliveryZoneListRelationFilter
 }, "id">
 
 export type BranchOrderByWithAggregationInput = {
@@ -414,6 +417,7 @@ export type BranchCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.OrderCreateNestedManyWithoutBranchInput
+  deliveryZoneConfigs?: Prisma.BranchDeliveryZoneCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateInput = {
@@ -434,6 +438,7 @@ export type BranchUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBranchInput
+  deliveryZoneConfigs?: Prisma.BranchDeliveryZoneUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUpdateInput = {
@@ -454,6 +459,7 @@ export type BranchUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.OrderUpdateManyWithoutBranchNestedInput
+  deliveryZoneConfigs?: Prisma.BranchDeliveryZoneUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateInput = {
@@ -474,6 +480,7 @@ export type BranchUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orders?: Prisma.OrderUncheckedUpdateManyWithoutBranchNestedInput
+  deliveryZoneConfigs?: Prisma.BranchDeliveryZoneUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateManyInput = {
@@ -598,6 +605,11 @@ export type BranchSumOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder
 }
 
+export type BranchScalarRelationFilter = {
+  is?: Prisma.BranchWhereInput
+  isNot?: Prisma.BranchWhereInput
+}
+
 export type BranchNullableScalarRelationFilter = {
   is?: Prisma.BranchWhereInput | null
   isNot?: Prisma.BranchWhereInput | null
@@ -609,6 +621,20 @@ export type IntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type BranchCreateNestedOneWithoutDeliveryZoneConfigsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutDeliveryZoneConfigsInput, Prisma.BranchUncheckedCreateWithoutDeliveryZoneConfigsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutDeliveryZoneConfigsInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneRequiredWithoutDeliveryZoneConfigsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutDeliveryZoneConfigsInput, Prisma.BranchUncheckedCreateWithoutDeliveryZoneConfigsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutDeliveryZoneConfigsInput
+  upsert?: Prisma.BranchUpsertWithoutDeliveryZoneConfigsInput
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutDeliveryZoneConfigsInput, Prisma.BranchUpdateWithoutDeliveryZoneConfigsInput>, Prisma.BranchUncheckedUpdateWithoutDeliveryZoneConfigsInput>
 }
 
 export type BranchCreateNestedOneWithoutOrdersInput = {
@@ -625,6 +651,102 @@ export type BranchUpdateOneWithoutOrdersNestedInput = {
   delete?: Prisma.BranchWhereInput | boolean
   connect?: Prisma.BranchWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutOrdersInput, Prisma.BranchUpdateWithoutOrdersInput>, Prisma.BranchUncheckedUpdateWithoutOrdersInput>
+}
+
+export type BranchCreateWithoutDeliveryZoneConfigsInput = {
+  id?: string
+  nameAr: string
+  nameEn?: string | null
+  addressAr: string
+  addressEn?: string | null
+  cityAr: string
+  mapQuery?: string | null
+  phoneIntl?: string | null
+  whatsappNumber?: string | null
+  isOrderable?: boolean
+  openingHoursAr?: string | null
+  openingHoursEn?: string | null
+  isActive?: boolean
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutDeliveryZoneConfigsInput = {
+  id?: string
+  nameAr: string
+  nameEn?: string | null
+  addressAr: string
+  addressEn?: string | null
+  cityAr: string
+  mapQuery?: string | null
+  phoneIntl?: string | null
+  whatsappNumber?: string | null
+  isOrderable?: boolean
+  openingHoursAr?: string | null
+  openingHoursEn?: string | null
+  isActive?: boolean
+  sortOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutDeliveryZoneConfigsInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutDeliveryZoneConfigsInput, Prisma.BranchUncheckedCreateWithoutDeliveryZoneConfigsInput>
+}
+
+export type BranchUpsertWithoutDeliveryZoneConfigsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutDeliveryZoneConfigsInput, Prisma.BranchUncheckedUpdateWithoutDeliveryZoneConfigsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutDeliveryZoneConfigsInput, Prisma.BranchUncheckedCreateWithoutDeliveryZoneConfigsInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutDeliveryZoneConfigsInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutDeliveryZoneConfigsInput, Prisma.BranchUncheckedUpdateWithoutDeliveryZoneConfigsInput>
+}
+
+export type BranchUpdateWithoutDeliveryZoneConfigsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressAr?: Prisma.StringFieldUpdateOperationsInput | string
+  addressEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityAr?: Prisma.StringFieldUpdateOperationsInput | string
+  mapQuery?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneIntl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOrderable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  openingHoursAr?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingHoursEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutDeliveryZoneConfigsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
+  nameEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressAr?: Prisma.StringFieldUpdateOperationsInput | string
+  addressEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cityAr?: Prisma.StringFieldUpdateOperationsInput | string
+  mapQuery?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phoneIntl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isOrderable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  openingHoursAr?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingHoursEn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateWithoutOrdersInput = {
@@ -644,6 +766,7 @@ export type BranchCreateWithoutOrdersInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  deliveryZoneConfigs?: Prisma.BranchDeliveryZoneCreateNestedManyWithoutBranchInput
 }
 
 export type BranchUncheckedCreateWithoutOrdersInput = {
@@ -663,6 +786,7 @@ export type BranchUncheckedCreateWithoutOrdersInput = {
   sortOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  deliveryZoneConfigs?: Prisma.BranchDeliveryZoneUncheckedCreateNestedManyWithoutBranchInput
 }
 
 export type BranchCreateOrConnectWithoutOrdersInput = {
@@ -698,6 +822,7 @@ export type BranchUpdateWithoutOrdersInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deliveryZoneConfigs?: Prisma.BranchDeliveryZoneUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchUncheckedUpdateWithoutOrdersInput = {
@@ -717,6 +842,7 @@ export type BranchUncheckedUpdateWithoutOrdersInput = {
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deliveryZoneConfigs?: Prisma.BranchDeliveryZoneUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 
@@ -726,10 +852,12 @@ export type BranchUncheckedUpdateWithoutOrdersInput = {
 
 export type BranchCountOutputType = {
   orders: number
+  deliveryZoneConfigs: number
 }
 
 export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | BranchCountOutputTypeCountOrdersArgs
+  deliveryZoneConfigs?: boolean | BranchCountOutputTypeCountDeliveryZoneConfigsArgs
 }
 
 /**
@@ -747,6 +875,13 @@ export type BranchCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
  */
 export type BranchCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OrderWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountDeliveryZoneConfigsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BranchDeliveryZoneWhereInput
 }
 
 
@@ -768,6 +903,7 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   createdAt?: boolean
   updatedAt?: boolean
   orders?: boolean | Prisma.Branch$ordersArgs<ExtArgs>
+  deliveryZoneConfigs?: boolean | Prisma.Branch$deliveryZoneConfigsArgs<ExtArgs>
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["branch"]>
 
@@ -831,6 +967,7 @@ export type BranchSelectScalar = {
 export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nameAr" | "nameEn" | "addressAr" | "addressEn" | "cityAr" | "mapQuery" | "phoneIntl" | "whatsappNumber" | "isOrderable" | "openingHoursAr" | "openingHoursEn" | "isActive" | "sortOrder" | "createdAt" | "updatedAt", ExtArgs["result"]["branch"]>
 export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | Prisma.Branch$ordersArgs<ExtArgs>
+  deliveryZoneConfigs?: boolean | Prisma.Branch$deliveryZoneConfigsArgs<ExtArgs>
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BranchIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -840,6 +977,7 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Branch"
   objects: {
     orders: Prisma.$OrderPayload<ExtArgs>[]
+    deliveryZoneConfigs: Prisma.$BranchDeliveryZonePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1253,6 +1391,7 @@ readonly fields: BranchFieldRefs;
 export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   orders<T extends Prisma.Branch$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  deliveryZoneConfigs<T extends Prisma.Branch$deliveryZoneConfigsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$deliveryZoneConfigsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchDeliveryZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1712,6 +1851,30 @@ export type Branch$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
+}
+
+/**
+ * Branch.deliveryZoneConfigs
+ */
+export type Branch$deliveryZoneConfigsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BranchDeliveryZone
+   */
+  select?: Prisma.BranchDeliveryZoneSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BranchDeliveryZone
+   */
+  omit?: Prisma.BranchDeliveryZoneOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchDeliveryZoneInclude<ExtArgs> | null
+  where?: Prisma.BranchDeliveryZoneWhereInput
+  orderBy?: Prisma.BranchDeliveryZoneOrderByWithRelationInput | Prisma.BranchDeliveryZoneOrderByWithRelationInput[]
+  cursor?: Prisma.BranchDeliveryZoneWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BranchDeliveryZoneScalarFieldEnum | Prisma.BranchDeliveryZoneScalarFieldEnum[]
 }
 
 /**

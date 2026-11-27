@@ -76,7 +76,8 @@ export type AdminRole = (typeof AdminRole)[keyof typeof AdminRole]
 
 export const OrderType = {
   DELIVERY: 'DELIVERY',
-  TAKEAWAY: 'TAKEAWAY'
+  TAKEAWAY: 'TAKEAWAY',
+  DINE_IN: 'DINE_IN'
 } as const
 
 export type OrderType = (typeof OrderType)[keyof typeof OrderType]

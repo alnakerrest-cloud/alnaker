@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { prisma } from "@/lib/prisma";
+import { resolveBranchDeliveryZone } from "@/lib/delivery-zones";
 import { getMenuForLocale } from "@/lib/menu-db";
 import { getSiteData } from "@/lib/site-db";
 import { getActiveOffers } from "@/lib/offers-db";
@@ -35,6 +36,7 @@ interface CheckoutRequest {
   customerPhone: string;
   customerNotes?: string;
   deliveryAddress?: string;
+  deliveryZoneId?: string;
   branchId: string;
   paymentMethod: PaymentMethod;
   idempotencyKey?: string;
@@ -174,6 +176,14 @@ export async function POST(request: NextRequest) {
       paymentMethod,
       idempotencyKey,
     } = body;
+    const rawOrderType = String(orderType || "TAKEAWAY").toUpperCase();
+    if (rawOrderType === "DINE_IN") {
+      return NextResponse.json(
+        { error: locale === "en" ? "Dine-in ordering is not available from the online menu." : "طلب تناول الطعام داخل المطعم غير متاح من المنيو الإلكتروني." },
+        { status: 400 }
+      );
+    }
+    const normalizedOrderType = (rawOrderType === "DELIVERY" ? "DELIVERY" : "TAKEAWAY") as "DELIVERY" | "TAKEAWAY";
 
     // 1. Check Menu Operating Mode (always force fresh on checkout evaluation)
     const menuSettings = await getMenuSettingsAsync(true);
@@ -468,8 +478,35 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    // Delivery fee: only for DELIVERY
-    const deliveryFee = orderType === "DELIVERY" ? (siteData.deliveryFee ?? 0) : 0;
+    // Delivery fee & zone snapshot: server-authoritative, only for DELIVERY
+    let deliveryFee = 0;
+    let deliveryZoneSnapshot: { id: string; nameAr: string; nameEn: string | null; minimumOrderAmount: number | null; estimatedDeliveryMinutes: number | null } | null = null;
+    if (normalizedOrderType === "DELIVERY") {
+      const requestedZoneId = String(body.deliveryZoneId || "").trim();
+      if (!requestedZoneId) {
+        return NextResponse.json({ error: locale === "en" ? "Please select a delivery zone." : "يرجى اختيار منطقة التوصيل." }, { status: 400 });
+      }
+      const zoneRow = await resolveBranchDeliveryZone(branchId, requestedZoneId);
+      if (!zoneRow || !zoneRow.isEnabled || !zoneRow.deliveryZone?.isActive) {
+        return NextResponse.json({ error: locale === "en" ? "Selected delivery zone is unavailable for this branch." : "منطقة التوصيل المحددة غير متاحة لهذا الفرع." }, { status: 400 });
+      }
+      deliveryFee = Number(zoneRow.deliveryFee ?? 0);
+      const minOrder = zoneRow.minimumOrderAmount == null ? null : Number(zoneRow.minimumOrderAmount);
+      if (minOrder != null && subtotal < minOrder) {
+        return NextResponse.json({ error: locale === "en" ? `Minimum order for ${zoneRow.deliveryZone.nameAr} is ${minOrder} EGP.` : `الحد الأدنى للطلب في منطقة ${zoneRow.deliveryZone.nameAr} هو ${minOrder} جنيه.` }, { status: 400 });
+      }
+      deliveryZoneSnapshot = {
+        id: zoneRow.deliveryZoneId,
+        nameAr: zoneRow.deliveryZone.nameAr,
+        nameEn: zoneRow.deliveryZone.nameEn ?? null,
+        minimumOrderAmount: minOrder,
+        estimatedDeliveryMinutes: zoneRow.estimatedDeliveryMinutes ?? null,
+      };
+    } else {
+      if (String(body.deliveryZoneId || "").trim()) {
+        return NextResponse.json({ error: locale === "en" ? "Delivery zone cannot be sent with takeaway orders." : "لا يمكن إرسال منطقة توصيل مع طلبات الاستلام من الفرع." }, { status: 400 });
+      }
+    }
     const finalTotal = subtotal + deliveryFee;
 
     // Target Phone for WhatsApp
@@ -488,7 +525,7 @@ export async function POST(request: NextRequest) {
       customerName: customerName ? customerName.slice(0, 100).trim() : undefined,
       customerPhone: normalizedPhone,
       customerNotes: customerNotes ? customerNotes.slice(0, 500).trim() : undefined,
-      deliveryAddress: orderType === "DELIVERY" ? deliveryAddress?.slice(0, 300).trim() : undefined,
+      deliveryAddress: normalizedOrderType === "DELIVERY" ? deliveryAddress?.slice(0, 300).trim() : undefined,
       branchName: branch.nameAr,
       branchAddress: branch.addressAr,
       items: verifiedItems,
@@ -541,13 +578,18 @@ export async function POST(request: NextRequest) {
       verificationToken: generatedToken,
       verificationCode: generatedCode,
       orderingMode: activeMode,
-      type: orderType,
+      type: normalizedOrderType,
       paymentMethod,
       customerName: customerName ? customerName.slice(0, 100).trim() : undefined,
       customerPhone: customerPhone.trim(),
       customerPhoneNormalized: normalizedPhone,
       customerNotes: customerNotes ? customerNotes.slice(0, 500).trim() : undefined,
-      deliveryAddress: orderType === "DELIVERY" ? deliveryAddress?.slice(0, 300).trim() : undefined,
+      deliveryAddress: normalizedOrderType === "DELIVERY" ? deliveryAddress?.slice(0, 300).trim() : undefined,
+      deliveryZoneId: deliveryZoneSnapshot?.id,
+      deliveryZoneNameAr: deliveryZoneSnapshot?.nameAr,
+      deliveryZoneNameEn: deliveryZoneSnapshot?.nameEn ?? undefined,
+      deliveryMinimumOrder: deliveryZoneSnapshot?.minimumOrderAmount ?? undefined,
+      estimatedDeliveryMinutes: deliveryZoneSnapshot?.estimatedDeliveryMinutes ?? undefined,
       deliveryFee,
       branchId,
       branchNameAr: branch.nameAr,
@@ -574,7 +616,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Auto-save delivery address for customer if provided
-    if (resolvedCustomerId && orderType === "DELIVERY" && deliveryAddress) {
+    if (resolvedCustomerId && normalizedOrderType === "DELIVERY" && deliveryAddress) {
       const cleanAddr = deliveryAddress.trim();
       getCustomerAddressesAsync(resolvedCustomerId).then((existingAddrs) => {
         if (!existingAddrs.some((a) => a.street === cleanAddr || `${a.street} ${a.building || ''}`.trim() === cleanAddr)) {
@@ -611,6 +653,11 @@ export async function POST(request: NextRequest) {
           customerPhone: order.customerPhoneNormalized,
           customerNotes: order.customerNotes,
           deliveryAddress: order.deliveryAddress,
+          deliveryZoneId: deliveryZoneSnapshot?.id ?? null,
+          deliveryZoneNameAr: deliveryZoneSnapshot?.nameAr ?? null,
+          deliveryZoneNameEn: deliveryZoneSnapshot?.nameEn ?? null,
+          deliveryMinimumOrder: deliveryZoneSnapshot?.minimumOrderAmount ?? null,
+          estimatedDeliveryMinutes: deliveryZoneSnapshot?.estimatedDeliveryMinutes ?? null,
           deliveryFee: order.deliveryFee,
           branchId: branch.id,
           subtotal: order.subtotal,
@@ -640,7 +687,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Auto-save Delivery Address to Customer's Saved Addresses if requested
-    if (orderType === "DELIVERY" && body.saveAddress) {
+    if (normalizedOrderType === "DELIVERY" && body.saveAddress) {
       try {
         const details = body.addressDetails || {};
         const streetVal = (details.street || deliveryAddress || "").trim();

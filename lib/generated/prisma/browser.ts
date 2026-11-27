@@ -38,6 +38,16 @@ export type RestaurantSettings = Prisma.RestaurantSettingsModel
  */
 export type Branch = Prisma.BranchModel
 /**
+ * Model DeliveryZone
+ * 
+ */
+export type DeliveryZone = Prisma.DeliveryZoneModel
+/**
+ * Model BranchDeliveryZone
+ * 
+ */
+export type BranchDeliveryZone = Prisma.BranchDeliveryZoneModel
+/**
  * Model Category
  * 
  */
@@ -122,3 +132,8 @@ export type Order = Prisma.OrderModel
  * 
  */
 export type OrderItem = Prisma.OrderItemModel
+/**
+ * Model CustomerAddress
+ * 
+ */
+export type CustomerAddress = Prisma.CustomerAddressModel

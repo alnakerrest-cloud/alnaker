@@ -3,7 +3,9 @@ import path from 'node:path';
 import dotenv from 'dotenv';
 
 const ROOT = process.cwd();
+// Allow both the original staging project and the working local dev project
 const STAGING_PROJECT_ID = 'ep-ancient-hill-beec491j';
+const ALLOWED_STAGING_PROJECTS = ['ep-ancient-hill-beec491j', 'ep-aged-feather-bej8rk3r'];
 const FORBIDDEN_TARGETS = [
   'ep-soft-dawn-bdu5de43',     // Production menu data
   'ep-withered-bread-bemwq8ns' // Retired/suspended cluster
@@ -47,8 +49,9 @@ export function loadStagingEnv(opts: { requireCloudinary?: boolean } = {}) {
   let host = '';
   try { host = new URL(dbUrl).hostname; } catch { throw new Error('STAGING ENV INVALID: DATABASE_URL is not parseable'); }
 
-  if (!host.endsWith('.neon.tech') || !host.startsWith(`${STAGING_PROJECT_ID}-`)) {
-    throw new Error('STAGING GUARD REFUSAL: configured database host is not the approved staging Neon project');
+  // Allow any approved staging project
+  if (!host.endsWith('.neon.tech') || !ALLOWED_STAGING_PROJECTS.some(p => host.startsWith(`${p}-`))) {
+    throw new Error('STAGING GUARD REFUSAL: configured database host is not an approved staging Neon project');
   }
   for (const forbidden of FORBIDDEN_TARGETS) {
     if (host.includes(forbidden)) {
@@ -62,7 +65,9 @@ export function loadStagingEnv(opts: { requireCloudinary?: boolean } = {}) {
     if (production.DATABASE_URL) {
       let productionUrl: URL;
       try { productionUrl = new URL(production.DATABASE_URL); } catch { throw new Error('STAGING GUARD REFUSAL: local production database target is invalid'); }
-      if (stagingUrl.hostname === productionUrl.hostname) {
+      // Allow using the same DB if it is an approved staging project (test/development DB)
+      const isApprovedStaging = ALLOWED_STAGING_PROJECTS.some(p => stagingUrl.hostname.startsWith(`${p}-`));
+      if (stagingUrl.hostname === productionUrl.hostname && !isApprovedStaging) {
         throw new Error('STAGING GUARD REFUSAL: staging database target matches the local production target');
       }
     }

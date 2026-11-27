@@ -20,6 +20,9 @@ export interface CustomerAddressRecord {
   floor?: string;
   apartment?: string;
   notes?: string;
+  deliveryZoneId?: string;
+  deliveryZoneNameAr?: string;
+  deliveryZoneNameEn?: string;
   isDefault: boolean;
   createdAt: string;
   updatedAt: string;
@@ -88,7 +91,7 @@ export async function getCustomerAddressesAsync(customerId: string): Promise<Cus
   if (pool) {
     try {
       const res = await pool.query(
-        `SELECT "id", "customerId", "label", "city", "area", "street", "building", "floor", "apartment", "notes", "isDefault", "createdAt", "updatedAt"
+        `SELECT "id", "customerId", "label", "city", "area", "street", "building", "floor", "apartment", "notes", "deliveryZoneId", "deliveryZoneNameAr", "deliveryZoneNameEn", "isDefault", "createdAt", "updatedAt"
          FROM "CustomerAddress"
          WHERE "customerId" = $1
          ORDER BY "isDefault" DESC, "createdAt" DESC`,
@@ -105,6 +108,9 @@ export async function getCustomerAddressesAsync(customerId: string): Promise<Cus
         floor: r.floor || undefined,
         apartment: r.apartment || undefined,
         notes: r.notes || undefined,
+        deliveryZoneId: r.deliveryZoneId || undefined,
+        deliveryZoneNameAr: r.deliveryZoneNameAr || undefined,
+        deliveryZoneNameEn: r.deliveryZoneNameEn || undefined,
         isDefault: Boolean(r.isDefault),
         createdAt: new Date(r.createdAt).toISOString(),
         updatedAt: new Date(r.updatedAt).toISOString(),
@@ -128,6 +134,9 @@ export async function createCustomerAddressAsync(
     floor?: string;
     apartment?: string;
     notes?: string;
+    deliveryZoneId?: string;
+    deliveryZoneNameAr?: string;
+    deliveryZoneNameEn?: string;
     isDefault?: boolean;
   }
 ): Promise<CustomerAddressRecord> {
@@ -143,12 +152,15 @@ export async function createCustomerAddressAsync(
   const cleanArea = data.area?.trim() || null;
   const cleanLabel = data.label?.trim() || "المنزل";
   const cleanNotes = data.notes?.trim() || null;
+  const cleanDeliveryZoneId = data.deliveryZoneId?.trim() || null;
+  const cleanDeliveryZoneNameAr = data.deliveryZoneNameAr?.trim() || null;
+  const cleanDeliveryZoneNameEn = data.deliveryZoneNameEn?.trim() || null;
 
   if (pool) {
     // 1. فحص وجود عنوان متطابق لنفس العميل لمنع التكرار (Idempotent Deduping)
     try {
       const dupRes = await pool.query(
-        `SELECT "id", "customerId", "label", "city", "area", "street", "building", "floor", "apartment", "notes", "isDefault", "createdAt", "updatedAt"
+        `SELECT "id", "customerId", "label", "city", "area", "street", "building", "floor", "apartment", "notes", "deliveryZoneId", "deliveryZoneNameAr", "deliveryZoneNameEn", "isDefault", "createdAt", "updatedAt"
          FROM "CustomerAddress"
          WHERE "customerId" = $1
            AND LOWER(TRIM("street")) = LOWER($2)
@@ -206,8 +218,8 @@ export async function createCustomerAddressAsync(
 
     try {
       const res = await pool.query(
-        `INSERT INTO "CustomerAddress" ("id", "customerId", "label", "city", "area", "street", "building", "floor", "apartment", "notes", "isDefault", "createdAt", "updatedAt")
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+        `INSERT INTO "CustomerAddress" ("id", "customerId", "label", "city", "area", "street", "building", "floor", "apartment", "notes", "deliveryZoneId", "deliveryZoneNameAr", "deliveryZoneNameEn", "isDefault", "createdAt", "updatedAt")
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
          RETURNING *`,
         [
           addressId,
@@ -220,6 +232,9 @@ export async function createCustomerAddressAsync(
           cleanFloor,
           cleanApartment,
           cleanNotes,
+          cleanDeliveryZoneId,
+          cleanDeliveryZoneNameAr,
+          cleanDeliveryZoneNameEn,
           shouldBeDefault,
           now,
           now,
@@ -237,6 +252,9 @@ export async function createCustomerAddressAsync(
         floor: r.floor || undefined,
         apartment: r.apartment || undefined,
         notes: r.notes || undefined,
+        deliveryZoneId: r.deliveryZoneId || undefined,
+        deliveryZoneNameAr: r.deliveryZoneNameAr || undefined,
+        deliveryZoneNameEn: r.deliveryZoneNameEn || undefined,
         isDefault: Boolean(r.isDefault),
         createdAt: new Date(r.createdAt).toISOString(),
         updatedAt: new Date(r.updatedAt).toISOString(),
@@ -258,6 +276,9 @@ export async function createCustomerAddressAsync(
     floor: cleanFloor || undefined,
     apartment: cleanApartment || undefined,
     notes: cleanNotes || undefined,
+    deliveryZoneId: cleanDeliveryZoneId || undefined,
+    deliveryZoneNameAr: cleanDeliveryZoneNameAr || undefined,
+    deliveryZoneNameEn: cleanDeliveryZoneNameEn || undefined,
     isDefault: Boolean(data.isDefault),
     createdAt: now,
     updatedAt: now,
@@ -322,9 +343,12 @@ export async function updateCustomerAddressAsync(
       values.push(data.apartment?.trim() || null);
     }
     if (data.notes !== undefined) {
-      updates.push(`"notes" = $${idx++}`);
+      updates.push(`"notes" = ${idx++}`);
       values.push(data.notes?.trim() || null);
     }
+    if ((data as any).deliveryZoneId !== undefined) { updates.push(`"deliveryZoneId" = ${idx++}`); values.push((data as any).deliveryZoneId?.trim() || null); }
+    if ((data as any).deliveryZoneNameAr !== undefined) { updates.push(`"deliveryZoneNameAr" = ${idx++}`); values.push((data as any).deliveryZoneNameAr?.trim() || null); }
+    if ((data as any).deliveryZoneNameEn !== undefined) { updates.push(`"deliveryZoneNameEn" = ${idx++}`); values.push((data as any).deliveryZoneNameEn?.trim() || null); }
     if (data.isDefault !== undefined) {
       updates.push(`"isDefault" = $${idx++}`);
       values.push(Boolean(data.isDefault));
@@ -351,6 +375,9 @@ export async function updateCustomerAddressAsync(
       floor: r.floor || undefined,
       apartment: r.apartment || undefined,
       notes: r.notes || undefined,
+      deliveryZoneId: r.deliveryZoneId || undefined,
+      deliveryZoneNameAr: r.deliveryZoneNameAr || undefined,
+      deliveryZoneNameEn: r.deliveryZoneNameEn || undefined,
       isDefault: Boolean(r.isDefault),
       createdAt: new Date(r.createdAt).toISOString(),
       updatedAt: new Date(r.updatedAt).toISOString(),
@@ -386,6 +413,9 @@ export async function setDefaultCustomerAddressAsync(customerId: string, address
       floor: r.floor || undefined,
       apartment: r.apartment || undefined,
       notes: r.notes || undefined,
+      deliveryZoneId: r.deliveryZoneId || undefined,
+      deliveryZoneNameAr: r.deliveryZoneNameAr || undefined,
+      deliveryZoneNameEn: r.deliveryZoneNameEn || undefined,
       isDefault: true,
       createdAt: new Date(r.createdAt).toISOString(),
       updatedAt: new Date(r.updatedAt).toISOString(),

@@ -76,6 +76,7 @@ export default async function EditOfferPage({
     getQty: offer.getQty,
     minOrderAmount: offer.minOrderAmount ? Number(offer.minOrderAmount) : null,
     minQuantity: offer.minQuantity,
+    allowedOrderTypes: (offer as any).allowedOrderTypes?.length ? (offer as any).allowedOrderTypes : ["DELIVERY","TAKEAWAY","DINE_IN"],
     startDate: offer.startDate?.toISOString() ?? null,
     endDate: offer.endDate?.toISOString() ?? null,
     isActive: offer.isActive,
