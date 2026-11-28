@@ -3094,6 +3094,262 @@
         "productTargets": [],
         "categoryTargets": [],
         "locationTargets": []
+      },
+      {
+        "adminId": "usr-admin-owner-001",
+        "action": "login",
+        "entityType": "AdminUser",
+        "entityId": "usr-admin-owner-001",
+        "summary": "تسجيل دخول: إبراهيم شعيب (مدير عام المطعم) (OWNER)",
+        "id": "77da1912-965d-4e15-9a13-cc5de3b951bb",
+        "createdAt": "2026-11-25T21:08:05.048Z",
+        "updatedAt": "2026-11-25T21:08:05.048Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-staff-orders-002",
+        "action": "login",
+        "entityType": "AdminUser",
+        "entityId": "usr-staff-orders-002",
+        "summary": "تسجيل دخول: موظف استقبال وتجهيز الطلبات (ORDERS_STAFF)",
+        "id": "c42d9b2e-a7f8-452c-971a-9661b15a168f",
+        "createdAt": "2026-11-26T13:34:33.802Z",
+        "updatedAt": "2026-11-26T13:34:33.802Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-staff-orders-002",
+        "action": "update",
+        "entityType": "Order",
+        "entityId": "fbfd9138-161e-498b-8705-bad938590677",
+        "summary": "تغيير حالة الطلب ORD-20261126-0E404E من RECEIVED إلى RECEIVED",
+        "changes": {
+          "before": {
+            "status": "RECEIVED"
+          },
+          "after": {
+            "status": "RECEIVED"
+          }
+        },
+        "id": "4b47323c-e7f3-4cd7-b3d4-24ce9c1f9d65",
+        "createdAt": "2026-11-26T13:36:45.258Z",
+        "updatedAt": "2026-11-26T13:36:45.258Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-staff-orders-002",
+        "action": "update",
+        "entityType": "Order",
+        "entityId": "fbfd9138-161e-498b-8705-bad938590677",
+        "summary": "تغيير حالة الطلب ORD-20261126-0E404E من CONFIRMED إلى CONFIRMED",
+        "changes": {
+          "before": {
+            "status": "CONFIRMED"
+          },
+          "after": {
+            "status": "CONFIRMED"
+          }
+        },
+        "id": "beda9b8c-7fc2-490d-ba59-4347af046f8f",
+        "createdAt": "2026-11-26T13:37:02.762Z",
+        "updatedAt": "2026-11-26T13:37:02.762Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-staff-orders-002",
+        "action": "update",
+        "entityType": "Order",
+        "entityId": "fbfd9138-161e-498b-8705-bad938590677",
+        "summary": "تغيير حالة الطلب ORD-20261126-0E404E من PREPARING إلى PREPARING",
+        "changes": {
+          "before": {
+            "status": "PREPARING"
+          },
+          "after": {
+            "status": "PREPARING"
+          }
+        },
+        "id": "3064dd6d-7a3c-4008-a15d-c83b48b1b5ab",
+        "createdAt": "2026-11-26T13:37:13.311Z",
+        "updatedAt": "2026-11-26T13:37:13.311Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-staff-orders-002",
+        "action": "update",
+        "entityType": "Order",
+        "entityId": "fbfd9138-161e-498b-8705-bad938590677",
+        "summary": "تغيير حالة الطلب ORD-20261126-0E404E من READY إلى READY",
+        "changes": {
+          "before": {
+            "status": "READY"
+          },
+          "after": {
+            "status": "READY"
+          }
+        },
+        "id": "c4b72833-c679-494f-8a06-f586b7ea2e09",
+        "createdAt": "2026-11-26T13:37:27.915Z",
+        "updatedAt": "2026-11-26T13:37:27.915Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-staff-orders-002",
+        "action": "update",
+        "entityType": "Order",
+        "entityId": "fbfd9138-161e-498b-8705-bad938590677",
+        "summary": "تغيير حالة الطلب ORD-20261126-0E404E من OUT_FOR_DELIVERY إلى OUT_FOR_DELIVERY",
+        "changes": {
+          "before": {
+            "status": "OUT_FOR_DELIVERY"
+          },
+          "after": {
+            "status": "OUT_FOR_DELIVERY"
+          }
+        },
+        "id": "044707bf-db3e-4ae4-b652-6a4979d72e57",
+        "createdAt": "2026-11-26T13:37:33.655Z",
+        "updatedAt": "2026-11-26T13:37:33.655Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-staff-orders-002",
+        "action": "update",
+        "entityType": "Order",
+        "entityId": "fbfd9138-161e-498b-8705-bad938590677",
+        "summary": "تغيير حالة الطلب ORD-20261126-0E404E من COMPLETED إلى COMPLETED",
+        "changes": {
+          "before": {
+            "status": "COMPLETED"
+          },
+          "after": {
+            "status": "COMPLETED"
+          }
+        },
+        "id": "14cd0c15-7e3a-4178-938a-37243e7753ee",
+        "createdAt": "2026-11-26T13:37:39.913Z",
+        "updatedAt": "2026-11-26T13:37:39.913Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-admin-ibrahim-003",
+        "action": "login",
+        "entityType": "AdminUser",
+        "entityId": "usr-admin-ibrahim-003",
+        "summary": "تسجيل دخول: إبراهيم شعيب (OWNER)",
+        "id": "1d01e274-8710-44ee-8db8-bad76da06aa2",
+        "createdAt": "2026-11-26T19:03:25.744Z",
+        "updatedAt": "2026-11-26T19:03:25.744Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-admin-ibrahim-003",
+        "action": "login",
+        "entityType": "AdminUser",
+        "entityId": "usr-admin-ibrahim-003",
+        "summary": "تسجيل دخول: إبراهيم شعيب (OWNER)",
+        "id": "ed67bf27-8a6c-45e9-b436-020c717d2fd1",
+        "createdAt": "2026-11-26T23:13:10.854Z",
+        "updatedAt": "2026-11-26T23:13:10.854Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-admin-ibrahim-003",
+        "action": "login",
+        "entityType": "AdminUser",
+        "entityId": "usr-admin-ibrahim-003",
+        "summary": "تسجيل دخول: إبراهيم شعيب (OWNER)",
+        "id": "e70735b0-6b2a-468e-ab15-ecff67bac571",
+        "createdAt": "2026-11-26T23:14:06.993Z",
+        "updatedAt": "2026-11-26T23:14:06.993Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-admin-ibrahim-003",
+        "action": "login",
+        "entityType": "AdminUser",
+        "entityId": "usr-admin-ibrahim-003",
+        "summary": "تسجيل دخول: إبراهيم شعيب (OWNER)",
+        "id": "6127e949-f157-4d96-8079-46fdd49549b7",
+        "createdAt": "2026-11-26T23:15:15.683Z",
+        "updatedAt": "2026-11-26T23:15:15.683Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-admin-ibrahim-003",
+        "action": "login",
+        "entityType": "AdminUser",
+        "entityId": "usr-admin-ibrahim-003",
+        "summary": "تسجيل دخول: إبراهيم شعيب (OWNER)",
+        "id": "49e99fc6-d311-4202-b491-18ef7cd842df",
+        "createdAt": "2026-11-26T23:17:41.098Z",
+        "updatedAt": "2026-11-26T23:17:41.098Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-admin-ibrahim-003",
+        "action": "login",
+        "entityType": "AdminUser",
+        "entityId": "usr-admin-ibrahim-003",
+        "summary": "تسجيل دخول: إبراهيم شعيب (OWNER)",
+        "id": "30380732-e05f-4437-b654-39abe152b1f6",
+        "createdAt": "2026-11-26T23:19:09.020Z",
+        "updatedAt": "2026-11-26T23:19:09.020Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-admin-ibrahim-003",
+        "action": "login",
+        "entityType": "AdminUser",
+        "entityId": "usr-admin-ibrahim-003",
+        "summary": "تسجيل دخول: إبراهيم شعيب (OWNER)",
+        "id": "85d337ad-dc64-4496-855d-89fe536e1c23",
+        "createdAt": "2026-11-26T23:27:41.531Z",
+        "updatedAt": "2026-11-26T23:27:41.531Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "adminId": "usr-admin-ibrahim-003",
+        "action": "login",
+        "entityType": "AdminUser",
+        "entityId": "usr-admin-ibrahim-003",
+        "summary": "تسجيل دخول: إبراهيم شعيب (OWNER)",
+        "id": "9feaf8bd-c099-42b9-8b80-19b6c2462047",
+        "createdAt": "2026-11-26T23:28:46.858Z",
+        "updatedAt": "2026-11-26T23:28:46.858Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
       }
     ],
     "OptionGroup": [
@@ -5750,6 +6006,350 @@
         },
         "createdAt": "2026-11-23T12:44:52.301Z",
         "updatedAt": "2026-11-23T12:44:52.301Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "id": "febec709-37dc-4ec2-a4ee-a17952f1945b",
+        "orderNumber": "ORD-20261125-81786A",
+        "type": "DELIVERY",
+        "status": "PENDING",
+        "paymentMethod": "CASH",
+        "customerName": "hh",
+        "customerPhone": "201024994092",
+        "deliveryAddress": "h",
+        "deliveryFee": 30,
+        "branchId": "7fa2be20-67bd-4060-a83a-81ded2550018",
+        "subtotal": 4390,
+        "totalDiscount": 0,
+        "total": 4420,
+        "idempotencyKey": "checkout-1795640640077-5p4eaxra",
+        "items": {
+          "create": [
+            {
+              "id": "febec709-37dc-4ec2-a4ee-a17952f1945b:item-8cd30623-2fcf-4ef5-bc59-fff32b7315e0-0-0",
+              "productId": "8cd30623-2fcf-4ef5-bc59-fff32b7315e0",
+              "productName": "صينية مشاوي",
+              "baseUnitPrice": 2440,
+              "selectedOptions": [],
+              "unitPrice": 2440,
+              "quantity": 1
+            },
+            {
+              "id": "febec709-37dc-4ec2-a4ee-a17952f1945b:item-c14570a8-5fb2-4b70-8e4c-e9e4d36c89a0-0-1",
+              "productId": "c14570a8-5fb2-4b70-8e4c-e9e4d36c89a0",
+              "productName": "صينية الصحاب",
+              "baseUnitPrice": 1950,
+              "selectedOptions": [],
+              "unitPrice": 1950,
+              "quantity": 1
+            }
+          ]
+        },
+        "createdAt": "2026-11-25T21:04:01.443Z",
+        "updatedAt": "2026-11-25T21:04:01.443Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "id": "94b186ee-d6c9-4e58-b2e1-a349716c2d92",
+        "orderNumber": "ORD-20261125-A21532",
+        "type": "DELIVERY",
+        "status": "PENDING",
+        "paymentMethod": "CASH",
+        "customerName": "اسم تجريبي",
+        "customerPhone": "201024994092",
+        "deliveryAddress": "f",
+        "deliveryFee": 30,
+        "branchId": "7fa2be20-67bd-4060-a83a-81ded2550018",
+        "subtotal": 1950,
+        "totalDiscount": 0,
+        "total": 1980,
+        "idempotencyKey": "checkout-1795642835569-yzt8zbzm",
+        "items": {
+          "create": [
+            {
+              "id": "94b186ee-d6c9-4e58-b2e1-a349716c2d92:item-c14570a8-5fb2-4b70-8e4c-e9e4d36c89a0-0-0",
+              "productId": "c14570a8-5fb2-4b70-8e4c-e9e4d36c89a0",
+              "productName": "صينية الصحاب",
+              "baseUnitPrice": 1950,
+              "selectedOptions": [],
+              "unitPrice": 1950,
+              "quantity": 1
+            }
+          ]
+        },
+        "createdAt": "2026-11-25T21:40:40.173Z",
+        "updatedAt": "2026-11-25T21:40:40.173Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "id": "fbfd9138-161e-498b-8705-bad938590677",
+        "orderNumber": "ORD-20261126-0E404E",
+        "type": "DELIVERY",
+        "status": "PENDING",
+        "paymentMethod": "CASH",
+        "customerName": "فحص واتساب 16.4.5",
+        "customerPhone": "201024994092",
+        "deliveryAddress": "d",
+        "deliveryFee": 30,
+        "branchId": "7fa2be20-67bd-4060-a83a-81ded2550018",
+        "subtotal": 2100,
+        "totalDiscount": 0,
+        "total": 2130,
+        "idempotencyKey": "checkout-1795700120662-betdv5ul",
+        "items": {
+          "create": [
+            {
+              "id": "fbfd9138-161e-498b-8705-bad938590677:item-5580e943-c91a-41b4-9a62-b8591af1fc3e-0-0",
+              "productId": "5580e943-c91a-41b4-9a62-b8591af1fc3e",
+              "productName": "صينية الملوك",
+              "baseUnitPrice": 2100,
+              "selectedOptions": [],
+              "unitPrice": 2100,
+              "quantity": 1
+            }
+          ]
+        },
+        "createdAt": "2026-11-26T13:35:24.143Z",
+        "updatedAt": "2026-11-26T13:35:24.143Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "id": "ad7b029e-a347-47f2-85f8-d5f3ef5da899",
+        "orderNumber": "ORD-20261127-D2B18B",
+        "type": "DELIVERY",
+        "status": "PENDING",
+        "paymentMethod": "CASH",
+        "customerName": "عميل اختبار قبول",
+        "customerPhone": "201024994092",
+        "deliveryAddress": "شارع الاختبار الأماني مبنى 1",
+        "deliveryZoneId": "73164f06-26ef-4cc4-a41c-cb9fb70937ad",
+        "deliveryZoneNameAr": "الأماني",
+        "deliveryZoneNameEn": "Al Amany",
+        "deliveryMinimumOrder": null,
+        "estimatedDeliveryMinutes": null,
+        "deliveryFee": 20,
+        "branchId": "7fa2be20-67bd-4060-a83a-81ded2550018",
+        "subtotal": 395,
+        "totalDiscount": 0,
+        "total": 415,
+        "idempotencyKey": "checkout-1795737781219-3lzkvv04",
+        "items": {
+          "create": [
+            {
+              "id": "ad7b029e-a347-47f2-85f8-d5f3ef5da899:item-fafcb4c3-f23b-41f3-b1d5-c1bb0a95c92a-0-0",
+              "productId": "fafcb4c3-f23b-41f3-b1d5-c1bb0a95c92a",
+              "productName": "نفر لحم مندي (ضاني)",
+              "baseUnitPrice": 395,
+              "selectedOptions": [],
+              "unitPrice": 395,
+              "quantity": 1
+            }
+          ]
+        },
+        "createdAt": "2026-11-27T00:03:10.825Z",
+        "updatedAt": "2026-11-27T00:03:10.825Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "id": "400b7351-0432-41b8-847f-a9fee8d61eec",
+        "orderNumber": "ORD-20261127-D8FD45",
+        "type": "DELIVERY",
+        "status": "PENDING",
+        "paymentMethod": "CASH",
+        "customerName": "عميل اختبار قبول",
+        "customerPhone": "201024994092",
+        "deliveryAddress": "شارع الاختبار المركزية مبنى 2",
+        "deliveryZoneId": "9a4a2675-df40-4cb5-963f-8f7738200f57",
+        "deliveryZoneNameAr": "المركزية",
+        "deliveryZoneNameEn": "Al Markazeya",
+        "deliveryMinimumOrder": null,
+        "estimatedDeliveryMinutes": null,
+        "deliveryFee": 25,
+        "branchId": "7fa2be20-67bd-4060-a83a-81ded2550018",
+        "subtotal": 395,
+        "totalDiscount": 0,
+        "total": 420,
+        "idempotencyKey": "checkout-1795737835587-d8bw3ms1",
+        "items": {
+          "create": [
+            {
+              "id": "400b7351-0432-41b8-847f-a9fee8d61eec:item-fafcb4c3-f23b-41f3-b1d5-c1bb0a95c92a-0-0",
+              "productId": "fafcb4c3-f23b-41f3-b1d5-c1bb0a95c92a",
+              "productName": "نفر لحم مندي (ضاني)",
+              "baseUnitPrice": 395,
+              "selectedOptions": [],
+              "unitPrice": 395,
+              "quantity": 1
+            }
+          ]
+        },
+        "createdAt": "2026-11-27T00:03:57.616Z",
+        "updatedAt": "2026-11-27T00:03:57.616Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "id": "fcf1c817-a845-4d49-a4f3-3e88da5ed93b",
+        "orderNumber": "ORD-20261127-EC751D",
+        "type": "DELIVERY",
+        "status": "PENDING",
+        "paymentMethod": "CASH",
+        "customerName": "عميل اختبار قبول",
+        "customerPhone": "201024994092",
+        "deliveryAddress": "شارع الاختبار مشرفة مبنى 3",
+        "deliveryZoneId": "54627566-e393-4801-a087-1c60d5f9e842",
+        "deliveryZoneNameAr": "مشرفة",
+        "deliveryZoneNameEn": "Moshrafa",
+        "deliveryMinimumOrder": null,
+        "estimatedDeliveryMinutes": null,
+        "deliveryFee": 30,
+        "branchId": "7fa2be20-67bd-4060-a83a-81ded2550018",
+        "subtotal": 395,
+        "totalDiscount": 0,
+        "total": 425,
+        "idempotencyKey": "checkout-1795738139068-bpqnx8ri",
+        "items": {
+          "create": [
+            {
+              "id": "fcf1c817-a845-4d49-a4f3-3e88da5ed93b:item-fafcb4c3-f23b-41f3-b1d5-c1bb0a95c92a-0-0",
+              "productId": "fafcb4c3-f23b-41f3-b1d5-c1bb0a95c92a",
+              "productName": "نفر لحم مندي (ضاني)",
+              "baseUnitPrice": 395,
+              "selectedOptions": [],
+              "unitPrice": 395,
+              "quantity": 1
+            }
+          ]
+        },
+        "createdAt": "2026-11-27T00:09:06.025Z",
+        "updatedAt": "2026-11-27T00:09:06.025Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "id": "17f0e0c9-3b8b-47ba-9cbd-0f701d620d9f",
+        "orderNumber": "ORD-20261127-55128F",
+        "type": "TAKEAWAY",
+        "status": "PENDING",
+        "paymentMethod": "CASH",
+        "customerName": "عميل اختبار قبول",
+        "customerPhone": "201024994092",
+        "deliveryZoneId": null,
+        "deliveryZoneNameAr": null,
+        "deliveryZoneNameEn": null,
+        "deliveryMinimumOrder": null,
+        "estimatedDeliveryMinutes": null,
+        "deliveryFee": 0,
+        "branchId": "7fa2be20-67bd-4060-a83a-81ded2550018",
+        "subtotal": 395,
+        "totalDiscount": 0,
+        "total": 395,
+        "idempotencyKey": "checkout-1795774113716-3uv3b6do",
+        "items": {
+          "create": [
+            {
+              "id": "17f0e0c9-3b8b-47ba-9cbd-0f701d620d9f:item-fafcb4c3-f23b-41f3-b1d5-c1bb0a95c92a-0-0",
+              "productId": "fafcb4c3-f23b-41f3-b1d5-c1bb0a95c92a",
+              "productName": "نفر لحم مندي (ضاني)",
+              "baseUnitPrice": 395,
+              "selectedOptions": [],
+              "unitPrice": 395,
+              "quantity": 1
+            }
+          ]
+        },
+        "createdAt": "2026-11-27T10:08:37.048Z",
+        "updatedAt": "2026-11-27T10:08:37.048Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "id": "2dbb4ad1-8924-4307-9557-a4729bfe0afe",
+        "orderNumber": "ORD-20261127-1A9E6A",
+        "type": "DELIVERY",
+        "status": "PENDING",
+        "paymentMethod": "CASH",
+        "customerName": "عميل اختبار عروض",
+        "customerPhone": "201024994092",
+        "deliveryAddress": "شارع الاختبار",
+        "deliveryZoneId": "73164f06-26ef-4cc4-a41c-cb9fb70937ad",
+        "deliveryZoneNameAr": "الأماني",
+        "deliveryZoneNameEn": "Al Amany",
+        "deliveryMinimumOrder": null,
+        "estimatedDeliveryMinutes": null,
+        "deliveryFee": 20,
+        "branchId": "7fa2be20-67bd-4060-a83a-81ded2550018",
+        "subtotal": 395,
+        "totalDiscount": 0,
+        "total": 415,
+        "idempotencyKey": "checkout-1795783690215-dne7azed",
+        "items": {
+          "create": [
+            {
+              "id": "2dbb4ad1-8924-4307-9557-a4729bfe0afe:item-fafcb4c3-f23b-41f3-b1d5-c1bb0a95c92a-0-0",
+              "productId": "fafcb4c3-f23b-41f3-b1d5-c1bb0a95c92a",
+              "productName": "نفر لحم مندي (ضاني)",
+              "baseUnitPrice": 395,
+              "selectedOptions": [],
+              "unitPrice": 395,
+              "quantity": 1
+            }
+          ]
+        },
+        "createdAt": "2026-11-27T12:48:13.531Z",
+        "updatedAt": "2026-11-27T12:48:13.531Z",
+        "productTargets": [],
+        "categoryTargets": [],
+        "locationTargets": []
+      },
+      {
+        "id": "cab086a5-831f-41c0-86f8-ec1b1d48c8f4",
+        "orderNumber": "ORD-20261127-E0B60D",
+        "type": "DELIVERY",
+        "status": "PENDING",
+        "paymentMethod": "CASH",
+        "customerName": "عميل اختبار عروض",
+        "customerPhone": "201024994092",
+        "deliveryAddress": "شارع الاختبار",
+        "deliveryZoneId": "73164f06-26ef-4cc4-a41c-cb9fb70937ad",
+        "deliveryZoneNameAr": "الأماني",
+        "deliveryZoneNameEn": "Al Amany",
+        "deliveryMinimumOrder": null,
+        "estimatedDeliveryMinutes": null,
+        "deliveryFee": 20,
+        "branchId": "7fa2be20-67bd-4060-a83a-81ded2550018",
+        "subtotal": 2100,
+        "totalDiscount": 0,
+        "total": 2120,
+        "idempotencyKey": "checkout-1795784769435-lugp7883",
+        "items": {
+          "create": [
+            {
+              "id": "cab086a5-831f-41c0-86f8-ec1b1d48c8f4:item-5580e943-c91a-41b4-9a62-b8591af1fc3e-0-0",
+              "productId": "5580e943-c91a-41b4-9a62-b8591af1fc3e",
+              "productName": "صينية الملوك",
+              "baseUnitPrice": 2100,
+              "selectedOptions": [],
+              "unitPrice": 2100,
+              "quantity": 1
+            }
+          ]
+        },
+        "createdAt": "2026-11-27T13:06:12.463Z",
+        "updatedAt": "2026-11-27T13:06:12.463Z",
         "productTargets": [],
         "categoryTargets": [],
         "locationTargets": []

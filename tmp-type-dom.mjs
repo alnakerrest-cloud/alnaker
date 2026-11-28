@@ -1,0 +1,18 @@
+﻿import { chromium } from '@playwright/test';
+const base='http://127.0.0.1:3000';
+const browser=await chromium.launch({headless:true});
+const ctx=await browser.newContext({viewport:{width:1440,height:920}, locale:'ar-EG'});
+const page=await ctx.newPage();
+await page.goto(base+'/ar',{waitUntil:'domcontentloaded',timeout:60000});
+await page.waitForTimeout(2500);
+const cards = page.locator('article, [class*="menu-item"], [class*="MenuItem"], .card').filter({hasNotText:/صينية|صواني/});
+await cards.first().click({timeout:5000}); await page.waitForTimeout(1500);
+await page.locator('button.btn-add-cart, button:has-text("إضافة إلى الطلب")').first().click({timeout:5000}); await page.waitForTimeout(1500);
+await page.locator('.floating-cart-btn').first().click({timeout:5000}); await page.waitForTimeout(1000);
+await page.locator('button.btn-checkout:visible').first().click({timeout:5000}); await page.waitForTimeout(1500);
+await page.locator('.checkout-modal .branch-option').first().click({timeout:5000}); await page.waitForTimeout(300);
+await page.locator('.checkout-modal .btn-next, button.btn-next:visible').last().click({timeout:5000}); await page.waitForTimeout(1500);
+const info = await page.evaluate(()=>[...document.querySelectorAll('.checkout-modal button, .checkout-modal [role="radio"], .checkout-modal [class*="type"]')].filter(b=>b.offsetParent!==null).map(b=>({t:b.textContent?.trim().slice(0,60), cls:b.className.slice(0,60), tag:b.tagName, role:b.getAttribute('role')})));
+console.log(JSON.stringify(info,null,2));
+await page.screenshot({path:'test-results/e2e-type-dom.png',fullPage:true});
+await browser.close();

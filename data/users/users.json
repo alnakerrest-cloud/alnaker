@@ -2,26 +2,26 @@
   {
     "id": "usr-admin-owner-001",
     "email": "admin@naqer-restaurant.local",
-    "passwordHash": "$2b$12$YPzbal0C4iE44n/Za2OD.uSpHhJdKwg2Z0khFFGpi1yR6HQXVeLHq",
+    "passwordHash": "$2b$12$H.3gUbwy2lVVSJH5C7lWkOrPV5S/I4BNoTpGb1t.o2i9FjGOioZNu",
     "displayName": "إبراهيم شعيب (مدير عام المطعم)",
     "role": "OWNER",
     "isActive": true,
     "mustChangePassword": false,
     "createdAt": "2026-11-18T18:43:54.679Z",
-    "updatedAt": "2026-11-19T00:47:44.656Z",
-    "lastLoginAt": "2026-11-21T23:38:01.944Z"
+    "updatedAt": "2026-11-26T11:46:57.775Z",
+    "lastLoginAt": "2026-11-25T21:08:03.719Z"
   },
   {
     "id": "usr-staff-orders-002",
     "email": "orders-staff@naqer-restaurant.local",
-    "passwordHash": "$2b$12$.IS6DEgyOA3cgpLXWhuH9ez3MD3cYlCuJpqQ3q8g9BARjmhmJJvIu",
+    "passwordHash": "$2b$12$HolPVLwOAAhLw6.Axe15I.9KtVBP/LpRB3/RmfE.cYYFrX1rwlr12",
     "displayName": "موظف استقبال وتجهيز الطلبات",
     "role": "ORDERS_STAFF",
     "isActive": true,
     "mustChangePassword": false,
     "createdAt": "2026-11-18T18:43:54.679Z",
-    "updatedAt": "2026-11-19T00:47:45.109Z",
-    "lastLoginAt": "2026-11-18T19:44:04.348Z"
+    "updatedAt": "2026-11-26T11:47:01.253Z",
+    "lastLoginAt": "2026-11-26T13:34:33.382Z"
   },
   {
     "id": "usr-staff-d8e676ab-61cc-445b-a74f-a37c2b4ffc3f",
@@ -55,5 +55,17 @@
     "mustChangePassword": true,
     "createdAt": "2026-11-23T13:48:48.887Z",
     "updatedAt": "2026-11-23T13:48:48.887Z"
+  },
+  {
+    "id": "usr-admin-ibrahim-003",
+    "email": "ibrahimshoeib255@gmail.com",
+    "passwordHash": "$2b$12$o7AFfP9wQGwfkGj4bN.zmesekaJtwgSMY5FS.TOVAEmGlkdTgp1Ym",
+    "displayName": "إبراهيم شعيب",
+    "role": "OWNER",
+    "isActive": true,
+    "mustChangePassword": false,
+    "createdAt": "2026-11-26T11:46:59.540Z",
+    "updatedAt": "2026-11-26T11:46:59.540Z",
+    "lastLoginAt": "2026-11-26T23:28:46.224Z"
   }
 ]

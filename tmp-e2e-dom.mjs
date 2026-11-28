@@ -1,0 +1,18 @@
+﻿import { chromium } from '@playwright/test';
+const base='http://127.0.0.1:3000';
+const browser=await chromium.launch({headless:true});
+const ctx=await browser.newContext({viewport:{width:1440,height:920}, locale:'ar-EG'});
+const page=await ctx.newPage();
+await page.goto(base+'/ar',{waitUntil:'domcontentloaded',timeout:60000});
+await page.waitForTimeout(2500);
+const cards = page.locator('article, [class*="menu-item"], [class*="MenuItem"], .card').filter({hasNotText:/صينية|صواني/});
+await cards.first().click({timeout:5000});
+await page.waitForTimeout(1500);
+await page.locator('button.btn-add-cart, button:has-text("إضافة إلى الطلب")').first().click({timeout:5000});
+await page.waitForTimeout(1500);
+await page.locator('.floating-cart-btn').first().click({timeout:5000});
+await page.waitForTimeout(1500);
+const btns = await page.evaluate(()=>[...document.querySelectorAll('.cart-drawer button, [class*="drawer"] button, [role="dialog"] button')].filter(b=>b.offsetParent!==null).map(b=>({t:b.textContent?.trim().slice(0,60),cls:b.className.slice(0,60)})));
+console.log(JSON.stringify(btns,null,2));
+await page.screenshot({path:'test-results/e2e-cart-dom.png',fullPage:true});
+await browser.close();

@@ -1,0 +1,16 @@
+﻿import { chromium } from '@playwright/test';
+const base='http://127.0.0.1:3000';
+const browser=await chromium.launch({headless:true});
+const ctx=await browser.newContext({viewport:{width:1440,height:900}, locale:'ar-EG'});
+const page=await ctx.newPage();
+await page.goto(base+'/ar',{waitUntil:'domcontentloaded',timeout:60000});
+await page.waitForTimeout(2500);
+const card = page.locator('article, .menu-card, [class*="product"], [class*="card"]').filter({hasText:/جنيه|ج\.م/}).first();
+await card.click({timeout:8000});
+await page.waitForTimeout(1500);
+await page.locator('button.btn-add-cart, button:has-text("إضافة إلى الطلب")').first().click({timeout:8000});
+await page.waitForTimeout(1500);
+const btns = await page.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>b.offsetParent!==null).map(b=>({t:b.textContent?.trim().slice(0,60), cls:b.className, id:b.id, aria:b.getAttribute('aria-label')})).filter(b=>b.t));
+console.log(JSON.stringify(btns,null,2));
+await page.screenshot({path:'test-results/cp2-cart.png',fullPage:true});
+await browser.close();
