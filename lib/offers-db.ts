@@ -49,11 +49,13 @@ export async function getActiveOffers(locale: Locale): Promise<VOffer[]> {
         o."imageUrl", o."badgeAr", o."badgeEn",
         pt."productId",
         p.id as "product_id", p."nameAr" as "product_nameAr",
+        pi."url" as "product_image_url",
         v.price as "variant_price",
         lt."targetLocationId"
       FROM "Offer" o
       LEFT JOIN "OfferProductTarget" pt ON pt."offerId" = o.id
       LEFT JOIN "Product" p ON p.id = pt."productId"
+      LEFT JOIN "ProductImage" pi ON pi."productId" = p.id AND pi."isPrimary" = true
       LEFT JOIN "ProductVariant" v ON v."productId" = p.id AND v."sortOrder" = 0
       LEFT JOIN "OfferLocationTarget" lt ON lt."offerId" = o.id
       WHERE o."isActive" = true
@@ -94,6 +96,7 @@ export async function getActiveOffers(locale: Locale): Promise<VOffer[]> {
           locationIds: [],
           primaryProductId: row.product_id,
           primaryProductName: row.product_nameAr,
+          productImageUrl: row.product_image_url ?? null,
           originalPrice: row.variant_price ? Number(row.variant_price) : undefined,
         };
         offerMap.set(row.id, offer);
@@ -164,6 +167,7 @@ export async function getActiveOffers(locale: Locale): Promise<VOffer[]> {
         locationIds: r.locationIds,
         primaryProductId: r.primaryProductId,
         primaryProductName: r.primaryProductName,
+        productImageUrl: r.productImageUrl ?? null,
         originalPrice: origPrice,
         discountedPrice: discPrice,
         savingsText,

@@ -34,6 +34,7 @@ export type VOffer = {
   locationIds: string[]; // targetLocationIds (references Branch.id)
   primaryProductId?: string;
   primaryProductName?: string;
+  productImageUrl?: string | null;
   originalPrice?: number;
   discountedPrice?: number;
   savingsText?: string;

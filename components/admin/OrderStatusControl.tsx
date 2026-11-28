@@ -1,13 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
-import type { OrderStatus, OrderType, OrderRecord } from '@/lib/orders-store';
+import React, { useState, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import type { OrderStatus, OrderRecord } from '@/lib/orders-store';
 
 interface OrderStatusControlProps {
   order: OrderRecord;
 }
 
 export default function OrderStatusControl({ order }: OrderStatusControlProps) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
   const [currentStatus, setCurrentStatus] = useState<OrderStatus>(order.status);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -29,16 +32,16 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
         body: JSON.stringify({ status: newStatus, reason }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data.error || 'فشل في تحديث حالة الطلب');
       }
 
       setCurrentStatus(newStatus);
       setSuccessMsg(`تم تحديث حالة الطلب بنجاح إلى: ${newStatus}`);
-      setTimeout(() => {
-        window.location.reload();
-      }, 800);
+      startTransition(() => {
+        router.refresh();
+      });
     } catch (err: any) {
       setErrorMsg(err.message || 'حدث خطأ أثناء التحديث');
     } finally {
@@ -130,7 +133,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
           <>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('RECEIVED')}
               style={{
                 padding: '9px 18px',
@@ -147,7 +150,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
             </button>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('CONFIRMED')}
               style={{
                 padding: '9px 18px',
@@ -164,7 +167,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
             </button>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('REJECTED')}
               style={{
                 padding: '9px 18px',
@@ -186,7 +189,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
           <>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('CONFIRMED')}
               style={{
                 padding: '9px 18px',
@@ -203,7 +206,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
             </button>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('REJECTED')}
               style={{
                 padding: '9px 18px',
@@ -225,7 +228,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
           <>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('PREPARING')}
               style={{
                 padding: '9px 18px',
@@ -242,7 +245,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
             </button>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('RECEIVED')}
               style={{
                 padding: '9px 18px',
@@ -259,7 +262,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
             </button>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('CANCELLED')}
               style={{
                 padding: '9px 18px',
@@ -281,7 +284,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
           <>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('READY')}
               style={{
                 padding: '9px 18px',
@@ -298,7 +301,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
             </button>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('CANCELLED')}
               style={{
                 padding: '9px 18px',
@@ -321,7 +324,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
             {order.type === 'DELIVERY' && (
               <button
                 type="button"
-                disabled={loading}
+                disabled={loading || isPending}
                 onClick={() => handleActionClick('OUT_FOR_DELIVERY')}
                 style={{
                   padding: '9px 18px',
@@ -339,7 +342,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
             )}
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('COMPLETED')}
               style={{
                 padding: '9px 18px',
@@ -361,7 +364,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
           <>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('COMPLETED')}
               style={{
                 padding: '9px 18px',
@@ -378,7 +381,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
             </button>
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || isPending}
               onClick={() => handleActionClick('CANCELLED')}
               style={{
                 padding: '9px 18px',
@@ -398,9 +401,37 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
 
         {(currentStatus === 'COMPLETED' || currentStatus === 'REJECTED' || currentStatus === 'CANCELLED' || currentStatus === 'EXPIRED') && (
           <span style={{ fontSize: '13px', color: '#6b7280', fontStyle: 'italic' }}>
-            وصل هذا الطلب إلى حالته النهائية ({currentStatus}). لا توجد إجراءات إضافية متاحة.
+            وصل هذا الطلب إلى حالته النهائية ({currentStatus}). يمكنك حذفه نهائيًا من سجل الطلبات إذا لزم الأمر.
           </span>
         )}
+
+        <div style={{ marginTop: 16, paddingTop: 16, borderTop: '1px dashed #e5e7eb', display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+          <button
+            type="button"
+            disabled={loading || isPending}
+            onClick={async () => {
+              if (!confirm('سيتم حذف هذا الطلب نهائيًا مع بياناته المخزنة المرتبطة به. هل تريد المتابعة؟')) return;
+              setLoading(true);
+              setErrorMsg(null);
+              setSuccessMsg(null);
+              try {
+                const res = await fetch(`/api/admin/orders/${order.id}`, { method: 'DELETE' });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data.error || 'تعذر حذف الطلب');
+                setSuccessMsg('تم حذف الطلب نهائيًا.');
+                router.push('/admin/orders'); router.refresh();
+              } catch (err: any) {
+                setErrorMsg(err.message || 'تعذر حذف الطلب');
+              } finally {
+                setLoading(false);
+              }
+            }}
+            style={{ padding: '9px 18px', borderRadius: 8, background: '#7f1d1d', color: '#fff', border: 'none', fontWeight: 600, fontSize: 14, cursor: 'pointer' }}
+          >
+            🗑️ حذف الطلب نهائيًا
+          </button>
+          <small style={{ color: '#64748b' }}>الحذف النهائي يزيل الطلب وبياناته المخزنة وإشعاراته المرتبطة؛ استخدمه بحذر.</small>
+        </div>
       </div>
 
       {/* Reason Modal */}
@@ -465,7 +496,7 @@ export default function OrderStatusControl({ order }: OrderStatusControlProps) {
               </button>
               <button
                 type="button"
-                disabled={loading}
+                disabled={loading || isPending}
                 onClick={() => pendingActionStatus && updateStatus(pendingActionStatus, reasonText)}
                 style={{
                   padding: '8px 18px',

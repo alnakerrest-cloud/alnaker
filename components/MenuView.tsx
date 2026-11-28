@@ -101,10 +101,15 @@ type Group = "food" | "drinks";
   const showStartsFrom = hasMultiplePrices || hasPaidOptions;
   const startsFromText = locale === "en" ? "Starts from" : "يبدأ من";
 
+  // Deduplicate prices by value to avoid duplicate price pills
+  const uniquePrices = item.prices.filter(
+    (p, idx) => item.prices.findIndex((p2) => String(p.value) === String(p2.value)) === idx
+  );
+
   return (
     <div className={`prices${big ? " big" : ""}`}>
       {showStartsFrom && <span className="price-starts-from">{startsFromText}</span>}
-      {item.prices.map((p, i) => (
+      {uniquePrices.slice(0, 1).map((p, i) => (
         <span className="price" key={i}>
           {p.label && <small>{p.label}</small>} <b>{p.value}</b> <i>{currency}</i>
         </span>
@@ -1158,7 +1163,6 @@ function renderItem(
         restaurantName={site?.brand ?? t.brand}
         phoneIntl={site?.phoneIntl ?? PHONE_INTL}
         vatNote={site?.vat ?? t.vat}
-        deliveryFee={site?.deliveryFee}
       />{" "}
       <FloatingCartBar locale={locale} currency={currency} />{" "}
     </div>

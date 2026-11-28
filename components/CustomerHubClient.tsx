@@ -186,6 +186,9 @@ export default function CustomerHubClient({
   const [addressNotes, setAddressNotes] = useState('');
   const [addressIsDefault, setAddressIsDefault] = useState(false);
   const [addressLoading, setAddressLoading] = useState(false);
+  const [addressDeliveryZoneId, setAddressDeliveryZoneId] = useState('');
+  const [deliveryZoneOptions, setDeliveryZoneOptions] = useState<{id:string;nameAr:string;nameEn?:string|null}[]>([]);
+  const [deliveryZonesLoading, setDeliveryZonesLoading] = useState(false);
 
   // Smart Reorder Modal State
   const [reorderModalOrder, setReorderModalOrder] = useState<OrderRecord | null>(null);
@@ -430,6 +433,18 @@ export default function CustomerHubClient({
   };
 
   // Address Handlers
+  const loadDeliveryZoneCatalog = async () => {
+    if (deliveryZoneOptions.length > 0 || deliveryZonesLoading) return;
+    setDeliveryZonesLoading(true);
+    try {
+      const res = await fetch('/api/delivery-zones?catalog=1', { cache: 'no-store' });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && Array.isArray(data.zones)) setDeliveryZoneOptions(data.zones);
+    } finally {
+      setDeliveryZonesLoading(false);
+    }
+  };
+
   const handleOpenAddAddress = () => {
     setEditingAddressId(null);
     setAddressLabel('المنزل');
@@ -455,7 +470,9 @@ export default function CustomerHubClient({
     setAddressApartment(addr.apartment || '');
     setAddressNotes(addr.notes || '');
     setAddressIsDefault(addr.isDefault);
+    setAddressDeliveryZoneId((addr as any).deliveryZoneId || '');
     setShowAddressModal(true);
+    void loadDeliveryZoneCatalog();
   };
 
   const handleSaveAddress = async (e: React.FormEvent) => {
@@ -477,6 +494,7 @@ export default function CustomerHubClient({
             floor: addressFloor,
             apartment: addressApartment,
             notes: addressNotes,
+            deliveryZoneId: addressDeliveryZoneId || null,
             isDefault: addressIsDefault,
           }),
         });
@@ -497,6 +515,7 @@ export default function CustomerHubClient({
             floor: addressFloor,
             apartment: addressApartment,
             notes: addressNotes,
+            deliveryZoneId: addressDeliveryZoneId || undefined,
             isDefault: addressIsDefault,
           }),
         });
@@ -1422,6 +1441,11 @@ export default function CustomerHubClient({
                     </p>
                   )}
 
+                  {(addr as any).deliveryZoneNameAr && (
+                    <p className="addr-details" style={{marginTop:6}}>
+                      <span style={{fontWeight:600}}>{isAr ? 'منطقة التوصيل:' : 'Delivery zone:'}</span> {(addr as any).deliveryZoneNameAr}{(addr as any).deliveryZoneNameEn ? ` (${(addr as any).deliveryZoneNameEn})` : ''}
+                    </p>
+                  )}
                   {addr.notes && <p className="addr-notes">{addr.notes}</p>}
 
                   {!addr.isDefault && (
@@ -1796,6 +1820,21 @@ export default function CustomerHubClient({
                   />
                 </div>
               </div>
+
+              <label htmlFor="addrDeliveryZone">{isAr ? 'منطقة التوصيل (اختياري - يُحدد عند الطلب)' : 'Delivery Zone (optional - selected at checkout)'}</label>
+              <select
+                id="addrDeliveryZone"
+                className="hub-input"
+                value={addressDeliveryZoneId}
+                onChange={(e) => setAddressDeliveryZoneId(e.target.value)}
+                disabled={deliveryZonesLoading}
+              >
+                <option value="">{deliveryZonesLoading ? (isAr ? 'جارٍ تحميل المناطق...' : 'Loading zones...') : (isAr ? 'بدون تحديد منطقة الآن' : 'No zone selected')}</option>
+                {deliveryZoneOptions.map((z) => (
+                  <option key={z.id} value={z.id}>{isAr ? z.nameAr : (z.nameEn || z.nameAr)}</option>
+                ))}
+              </select>
+              <p style={{fontSize:12,color:'#64748b',marginTop:-4,marginBottom:10}}>{isAr ? 'لن يتم استنتاج المنطقة من العنوان تلقائياً. يتم تأكيد رسوم التوصيل النهائية عند اختيار الفرع ونوع الطلب.' : 'Zone is never inferred from address text. Final delivery fee is confirmed at checkout for the selected branch.'}</p>
 
               <label htmlFor="addrStreetInput">{isAr ? 'الشارع بالتفصيل والعلامات المميزة *' : 'Street & Landmarks *'}</label>
               <textarea

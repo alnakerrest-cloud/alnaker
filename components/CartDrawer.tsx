@@ -51,6 +51,8 @@ export default function CartDrawer({
     getItemValidation,
     incompleteItems,
     hasIncompleteItems,
+    invalidOfferMessage,
+    clearInvalidOfferMessage,
     getWhatsAppUrl,
   } = useCart();
 
@@ -302,12 +304,8 @@ export default function CartDrawer({
                         {item.appliedOffer && (
                           <div className="cart-item-offer-box">
                             <div className="cart-item-offer-header">
-                              <span className="cart-item-offer-badge">
-                                🏷️ {item.appliedOffer.title}
-                              </span>
-                              <span className="cart-item-offer-tag">
-                                {item.appliedOffer.badge}
-                              </span>
+                              <span className="cart-item-offer-badge">🏷️ {item.offerTitle || item.appliedOffer.title}</span>
+                              <span className="cart-item-offer-tag">{item.offerBadge || item.appliedOffer.badge || (locale === 'ar' ? 'عرض خاص' : 'Special Offer')}</span>
                             </div>
                             <div className="cart-item-offer-breakdown">
                               <div className="offer-breakdown-row">
@@ -316,7 +314,7 @@ export default function CartDrawer({
                               </div>
                               <div className="offer-breakdown-row offer-breakdown-row--saved">
                                 <span>{t.discountAmount}:</span>
-                                <strong>-{item.appliedOffer.discountPerUnit * item.quantity} {currency}</strong>
+                                <strong>-{Math.round(item.appliedOffer.discountPerUnit * item.quantity * 100) / 100} {currency}</strong>
                               </div>
                               <div className="offer-breakdown-row offer-breakdown-row--final">
                                 <span>{t.finalPrice}:</span>
@@ -590,7 +588,6 @@ export default function CartDrawer({
         restaurantName={restaurantName}
         phoneIntl={phoneIntl}
         vatNote={vatNote}
-        deliveryFee={deliveryFee}
         isOpen={showCheckout}
         onClose={() => setShowCheckout(false)}
         onOrderSuccess={() => setShowCheckout(false)}

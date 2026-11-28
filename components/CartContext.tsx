@@ -83,6 +83,8 @@ interface CartContextValue {
   getItemValidation: (item: CartItem) => CartItemValidationResult;
   incompleteItems: { item: CartItem; validation: CartItemValidationResult; product?: VItem; categoryIcon?: string }[];
   hasIncompleteItems: boolean;
+  invalidOfferMessage: string | null;
+  clearInvalidOfferMessage: () => void;
   getWhatsAppUrl: (
       fallbackPhone: string,
       restaurantName: string,
@@ -116,6 +118,7 @@ export function CartProvider({
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [productModal, setProductModal] = useState<ProductModalState>(null);
   const [hasHydrated, setHasHydrated] = useState(false);
+  const [invalidOfferMessage, setInvalidOfferMessage] = useState<string | null>(null);
 
   // Resolve effective branches with dashboard overrides (Unified Source of Truth)
   const effectiveBranches = useMemo(
@@ -527,6 +530,8 @@ export function CartProvider({
       getItemValidation,
       incompleteItems,
       hasIncompleteItems,
+      invalidOfferMessage,
+      clearInvalidOfferMessage: () => setInvalidOfferMessage(null),
       getWhatsAppUrl,
     }),
     [
