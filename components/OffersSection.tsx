@@ -153,9 +153,9 @@ export default function OffersSection({
                 >
                   {/* Left/Top: Media */}
                   <div className="offer-media offer-media--featured">
-                    {offer.imageUrl ? (
+                    {offer.productImageUrl ? (
                       <Image
-                        src={offer.imageUrl}
+                        src={offer.productImageUrl}
                         alt={offer.title}
                         fill
                         sizes="(max-width: 700px) 42vw, 580px"
@@ -263,9 +263,9 @@ export default function OffersSection({
                       }}
                     >
                       <div className="offer-media offer-media--featured">
-                        {offer.imageUrl ? (
+                        {offer.productImageUrl ? (
                           <Image
-                            src={offer.imageUrl}
+                            src={offer.productImageUrl}
                             alt={offer.title}
                             fill
                             sizes="(max-width: 700px) 42vw, 580px"
