@@ -26,7 +26,6 @@ interface CheckoutModalProps {
   restaurantName: string;
   phoneIntl: string;
   vatNote?: string;
-  deliveryFee?: number;
   isOpen: boolean;
   onClose: () => void;
   onOrderSuccess: (orderNumber: string, whatsappUrl: string | null) => void;
@@ -38,7 +37,7 @@ export default function CheckoutModal({
   restaurantName,
   phoneIntl,
   vatNote,
-  deliveryFee,
+  
   isOpen,
   onClose,
   onOrderSuccess,
@@ -67,6 +66,8 @@ export default function CheckoutModal({
   const [customerName, setCustomerName] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
   const [deliveryAddress, setDeliveryAddress] = useState('');
+  const [deliveryZoneId, setDeliveryZoneId] = useState('');
+  const [deliveryZones, setDeliveryZones] = useState<any[]>([]);
   const [branchId, setBranchId] = useState(selectedBranchId);
   const [paymentMethod, setPaymentMethod] = useState<'CASH' | 'CARD'>('CASH');
   const [notes, setNotes] = useState(customerNotes);
@@ -222,8 +223,14 @@ export default function CheckoutModal({
         }
       }
       
+      if (orderType === 'DELIVERY' && !deliveryZoneId) {
+        newErrors.deliveryZoneId = isAr ? 'يرجى اختيار منطقة التوصيل' : 'Please select a delivery zone';
+      }
       if (orderType === 'DELIVERY' && !deliveryAddress.trim()) {
         newErrors.deliveryAddress = isAr ? 'عنوان التوصيل مطلوب' : 'Delivery address is required';
+      }
+      if (orderType === 'DELIVERY' && minimumOrderAmount != null && total < minimumOrderAmount) {
+        newErrors.minOrder = isAr ? `الحد الأدنى للطلب في هذه المنطقة ${minimumOrderAmount} جنيه` : `Minimum order for this zone is ${minimumOrderAmount} EGP`;
       }
       
       if (orderType === 'TAKEAWAY' && !branchId) {
@@ -284,6 +291,7 @@ export default function CheckoutModal({
           customerPhone: customerPhone.trim(),
           customerNotes: notes.trim() || undefined,
           deliveryAddress: orderType === 'DELIVERY' ? deliveryAddress.trim() : undefined,
+          deliveryZoneId: orderType === 'DELIVERY' ? deliveryZoneId : undefined,
           branchId: branchId,
           paymentMethod,
           idempotencyKey,
@@ -326,7 +334,44 @@ export default function CheckoutModal({
     }
   };
 
-  const deliveryFeeValue = orderType === 'DELIVERY' ? (deliveryFee ?? 0) : 0;
+  const [deliveryZoneLoading, setDeliveryZoneLoading] = useState(false);
+  const [deliveryZoneError, setDeliveryZoneError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isOpen || orderType !== 'DELIVERY' || !branchId) {
+      setDeliveryZones([]);
+      setDeliveryZoneId('');
+      setDeliveryZoneError(null);
+      return;
+    }
+    let cancelled = false;
+    setDeliveryZoneLoading(true);
+    setDeliveryZoneError(null);
+    fetch('/api/delivery-zones?branchId=' + encodeURIComponent(branchId), { cache: 'no-store' })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data?.error || 'Failed to load delivery zones');
+        return Array.isArray(data?.zones) ? data.zones : [];
+      })
+      .then((zones) => {
+        if (cancelled) return;
+        setDeliveryZones(zones);
+        setDeliveryZoneId((prev) => zones.some((z:any)=>String(z.deliveryZoneId||z.id)===String(prev)) ? prev : '');
+      })
+      .catch((e:any) => {
+        if (cancelled) return;
+        setDeliveryZones([]);
+        setDeliveryZoneId('');
+        setDeliveryZoneError(e?.message || (isAr ? 'تعذر تحميل مناطق التوصيل' : 'Failed to load delivery zones'));
+      })
+      .finally(() => { if (!cancelled) setDeliveryZoneLoading(false); });
+    return () => { cancelled = true; };
+  }, [isOpen, orderType, branchId, isAr]);
+
+  const selectedZone = deliveryZones.find((z:any)=>String(z.deliveryZoneId||z.id)===String(deliveryZoneId));
+  const deliveryFeeValue = orderType === 'DELIVERY' ? Number(selectedZone?.deliveryFee ?? 0) : 0;
+  const minimumOrderAmount = orderType === 'DELIVERY' && selectedZone?.minimumOrderAmount != null ? Number(selectedZone.minimumOrderAmount) : null;
+  const estimatedDeliveryMinutes = orderType === 'DELIVERY' && selectedZone?.estimatedDeliveryMinutes != null ? Number(selectedZone.estimatedDeliveryMinutes) : null;
   const orderTotal = total + deliveryFeeValue;
 
   const renderStepIndicator = () => (
@@ -407,7 +452,7 @@ export default function CheckoutModal({
           <div className="order-type-info">
             <strong>{isAr ? 'توصيل للمنزل' : 'Home Delivery'}</strong>
             <span>
-              {isAr ? 'توصيل لباب المنزل' + (deliveryFee && deliveryFee > 0 ? ' + ' + deliveryFee + ' ' + currency + ' رسوم' : '') : 'Delivered to your door' + (deliveryFee && deliveryFee > 0 ? ' + ' + deliveryFee + ' ' + currency + ' fee' : '')}
+              {isAr ? 'توصيل لباب المنزل' + (deliveryFeeValue && deliveryFeeValue > 0 ? ' + ' + deliveryFeeValue + ' ' + currency + ' رسوم' : '') : 'Delivered to your door' + (deliveryFeeValue && deliveryFeeValue > 0 ? ' + ' + deliveryFeeValue + ' ' + currency + ' fee' : '')}
             </span>
           </div>
           <div className="order-type-check">
@@ -464,7 +509,40 @@ export default function CheckoutModal({
       </div>
       
       {orderType === 'DELIVERY' && (
-        <div className="form-group">
+        <>
+                <div className="form-group">
+          <label>{isAr ? 'منطقة التوصيل *' : 'Delivery Zone *'}</label>
+          {deliveryZoneLoading ? (
+            <div style={{padding:'10px',color:'#64748b'}}>{isAr ? 'جاري تحميل المناطق...' : 'Loading zones...'}</div>
+          ) : deliveryZoneError ? (
+            <div className="error-msg">{deliveryZoneError}</div>
+          ) : (
+            <select
+              value={deliveryZoneId}
+              onChange={(e)=>{ setDeliveryZoneId(e.target.value); setErrors(prev=>({...prev,deliveryZoneId:'',minOrder:''})); }}
+              className={errors.deliveryZoneId ? 'error' : ''}
+              style={{width:'100%',padding:'10px 12px',borderRadius:10,border:'1px solid var(--line,#334155)',background:'var(--bg-1,#0f172a)',color:'var(--ink,#f8fafc)'}}
+            >
+              <option value="">{isAr ? 'اختر منطقة التوصيل' : 'Select delivery zone'}</option>
+              {deliveryZones.map((z:any)=>{
+                const id=String(z.deliveryZoneId||z.id);
+                const name=isAr ? (z.zone?.nameAr||z.nameAr||z.name) : (z.zone?.nameEn||z.nameEn||z.nameAr||z.name);
+                const fee=Number(z.deliveryFee ?? 0);
+                return <option key={id} value={id}>{name} — {fee} {currency}</option>;
+              })}
+            </select>
+          )}
+          {errors.deliveryZoneId && <span className="error-msg">{errors.deliveryZoneId}</span>}
+          {selectedZone && (
+            <div style={{marginTop:8,fontSize:13,color:'#94a3b8',display:'grid',gap:4}}>
+              <div>{isAr ? 'رسوم التوصيل' : 'Delivery fee'}: <strong style={{color:'#f8fafc'}}>{deliveryFeeValue} {currency}</strong></div>
+              {minimumOrderAmount != null && <div>{isAr ? 'الحد الأدنى للطلب' : 'Minimum order'}: <strong style={{color:'#f8fafc'}}>{minimumOrderAmount} {currency}</strong></div>}
+              {estimatedDeliveryMinutes != null && <div>{isAr ? 'الوقت المتوقع' : 'ETA'}: <strong style={{color:'#f8fafc'}}>{estimatedDeliveryMinutes} {isAr ? 'دقيقة' : 'min'}</strong></div>}
+            </div>
+          )}
+          {errors.minOrder && <span className="error-msg">{errors.minOrder}</span>}
+        </div>
+<div className="form-group">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
             <label htmlFor="deliveryAddress" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
               <MapPinIcon width={16} height={16} />
@@ -586,6 +664,7 @@ export default function CheckoutModal({
             </div>
           )}
         </div>
+        </>
       )}
       
       {orderType === 'TAKEAWAY' && (
@@ -671,9 +750,7 @@ export default function CheckoutModal({
   );
 
   const renderConfirmStep = () => {
-    const deliveryFeeValue = orderType === 'DELIVERY' ? (deliveryFee ?? 0) : 0;
-    const orderTotal = total + (orderType === 'DELIVERY' ? (deliveryFee ?? 0) : 0);
-    
+    const orderTotal = total + (orderType === 'DELIVERY' ? deliveryFeeValue : 0);
     return (
       <div className="checkout-step confirm-step">
         <h3>{isAr ? 'مراجعة وتأكيد الطلب' : 'Review & Confirm Order'}</h3>
@@ -730,15 +807,15 @@ export default function CheckoutModal({
             <span>{isAr ? 'المجموع الفرعي' : 'Subtotal'}</span>
             <span>{subtotal} {currency}</span>
           </div>
-          {orderType === 'DELIVERY' && (deliveryFee ?? 0) > 0 && (
+          {orderType === 'DELIVERY' && (deliveryFeeValue ?? 0) > 0 && (
             <div className="total-row">
               <span>{isAr ? 'رسوم التوصيل' : 'Delivery Fee'}</span>
-              <span>{deliveryFee} {currency}</span>
+              <span>{deliveryFeeValue} {currency}</span>
             </div>
           )}
           <div className="total-row final">
             <span>{isAr ? 'الإجمالي' : 'Total'}</span>
-            <span>{total + (orderType === 'DELIVERY' ? (deliveryFee ?? 0) : 0)} {currency}</span>
+            <span>{total + (orderType === 'DELIVERY' ? (deliveryFeeValue ?? 0) : 0)} {currency}</span>
           </div>
         </div>
       </div>
