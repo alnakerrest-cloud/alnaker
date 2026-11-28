@@ -508,29 +508,31 @@ export default function CheckoutModal({
         <span className="field-hint">{isAr ? 'مثال: 01024994092 أو +201024994092' : 'e.g. 01024994092 or +201024994092'}</span>
       </div>
       
-      {orderType === 'DELIVERY' && (
+{orderType === 'DELIVERY' && (
         <>
-                <div className="form-group">
-          <label>{isAr ? 'منطقة التوصيل *' : 'Delivery Zone *'}</label>
-          {deliveryZoneLoading ? (
-            <div style={{padding:'10px',color:'#64748b'}}>{isAr ? 'جاري تحميل المناطق...' : 'Loading zones...'}</div>
-          ) : deliveryZoneError ? (
-            <div className="error-msg">{deliveryZoneError}</div>
-          ) : (
-            <select
-              value={deliveryZoneId}
-              onChange={(e)=>{ setDeliveryZoneId(e.target.value); setErrors(prev=>({...prev,deliveryZoneId:'',minOrder:''})); }}
-              className={errors.deliveryZoneId ? 'error' : ''}
-              style={{width:'100%',padding:'10px 12px',borderRadius:10,border:'1px solid var(--line,#334155)',background:'var(--bg-1,#0f172a)',color:'var(--ink,#f8fafc)'}}
-            >
-              <option value="">{isAr ? 'اختر منطقة التوصيل' : 'Select delivery zone'}</option>
-              {deliveryZones.map((z:any)=>{
-                const id=String(z.deliveryZoneId||z.id);
-                const name=isAr ? (z.zone?.nameAr||z.nameAr||z.name) : (z.zone?.nameEn||z.nameEn||z.nameAr||z.name);
-                const fee=Number(z.deliveryFee ?? 0);
-                return <option key={id} value={id}>{name} — {fee} {currency}</option>;
-              })}
-            </select>
+          <div className="form-group">
+            <label>{isAr ? 'منطقة التوصيل *' : 'Delivery Zone *'}</label>
+            {deliveryZoneLoading ? (
+              <div className="loading-skeleton">
+                <div className="skeleton-line" style={{ width: '100%', height: 40 }} />
+                <div className="skeleton-line" style={{ width: '60%', height: 20, marginTop: '8px' }} />
+              </div>
+            ) : deliveryZoneError ? (
+              <div className="error-msg">{deliveryZoneError}</div>
+            ) : (
+              <select
+                value={deliveryZoneId}
+                onChange={(e)=>{ setDeliveryZoneId(e.target.value); setErrors(prev=>({...prev,deliveryZoneId:'',minOrder:''})); }}
+                className={errors.deliveryZoneId ? 'form-input error' : 'form-input'}
+              >
+                <option value="">{isAr ? 'اختر منطقة التوصيل' : 'Select delivery zone'}</option>
+                {deliveryZones.map((z:any)=>{
+                  const id=String(z.deliveryZoneId||z.id);
+                  const name=isAr ? (z.zone?.nameAr||z.nameAr||z.name) : (z.zone?.nameEn||z.nameEn||z.nameAr||z.name);
+                  const fee=Number(z.deliveryFee ?? 0);
+                  return <option key={id} value={id}>{name} — {fee} {currency}</option>;
+                })}
+              </select>
           )}
           {errors.deliveryZoneId && <span className="error-msg">{errors.deliveryZoneId}</span>}
           {selectedZone && (
